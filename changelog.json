@@ -1,27 +1,49 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-28T18:32:06Z",
+  "generatedAt": "2026-11-28T18:49:33Z",
   "latest": {
-    "versionName": "1.5.103",
-    "versionCode": 283,
-    "tag": "v1.5.103",
+    "versionName": "1.5.104",
+    "versionCode": 284,
+    "tag": "v1.5.104",
     "date": "2026-11-28",
-    "title": "v1.5.103 更新内容",
+    "title": "v1.5.104 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "toast convergence",
+        "title": "notif deeplink p2",
         "notes": [
-          "反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）",
-          "非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支"
+          "任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）",
+          "Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文",
+          "AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras"
         ]
       }
     ],
-    "markdown": "- 反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）\n- 非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.103"
+    "markdown": "- 任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）\n- Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文\n- AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.104"
   },
   "history": [
+    {
+      "versionName": "1.5.104",
+      "versionCode": 284,
+      "tag": "v1.5.104",
+      "date": "2026-11-28",
+      "title": "v1.5.104 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "notif deeplink p2",
+          "notes": [
+            "任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）",
+            "Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文",
+            "AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras"
+          ]
+        }
+      ],
+      "markdown": "- 任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）\n- Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文\n- AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.104"
+    },
     {
       "versionName": "1.5.103",
       "versionCode": 283,
@@ -1284,29 +1306,6 @@
       "pr": [],
       "markdown": "例行版本更新与稳定性改进。",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.55"
-    },
-    {
-      "versionName": "1.5.54",
-      "versionCode": 234,
-      "tag": "v1.5.54",
-      "date": "2026-11-14",
-      "title": "v1.5.54 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "phase 6.5 install runtime wiring",
-          "notes": [
-            "「装完 ≠ 生效」收尾（Phase 6.5）：ExtensionInstall 装后自动启动/注册——opencode 插件装完 Worker 即起、工具即注册（卸载自动停），DSH 能力快照转一等工具（冷启动执行，快照过期拒绝注册）",
-            "Claude 插件安装链接入兼容层：hooks.json 装后自动挂接（宿主工具事件 → 官方 stdin JSON 协议沙箱执行）、.mcp.json 装后自动注册（默认停用，McpConnect 显式连接）、.lsp.json 诚实报告",
-            "修复 MCP 服务器指引（initialize.instructions）从不注入的缺陷：注入前缀 `mcp__<slug>__` 与 v5 实际注册 id `Mcp{Server}{Tool}` 不匹配（6/6 样本失败），统一到 McpToolNaming.serverIdPrefix 单一真相源",
-            "修复工具来源推断（BrowserRolePolicy）在 v5 命名下永不命中 MCP 前缀的问题；全仓 mcp__ 过时口径同步清理（README/提示词/inspect 文案）",
-            "宿主事件总线补上工具事件生产者：执行器 before/after 插槽派发 BEFORE/AFTER_TOOL_CALL(_FAILURE)（PluginEventPayloads 统一契约），OpenCode 钩子转发与 Claude Hooks 订阅真正收到事件"
-          ]
-        }
-      ],
-      "markdown": "- 「装完 ≠ 生效」收尾（Phase 6.5）：ExtensionInstall 装后自动启动/注册——opencode 插件装完 Worker 即起、工具即注册（卸载自动停），DSH 能力快照转一等工具（冷启动执行，快照过期拒绝注册）\n- Claude 插件安装链接入兼容层：hooks.json 装后自动挂接（宿主工具事件 → 官方 stdin JSON 协议沙箱执行）、.mcp.json 装后自动注册（默认停用，McpConnect 显式连接）、.lsp.json 诚实报告\n- 修复 MCP 服务器指引（initialize.instructions）从不注入的缺陷：注入前缀 `mcp__<slug>__` 与 v5 实际注册 id `Mcp{Server}{Tool}` 不匹配（6/6 样本失败），统一到 McpToolNaming.serverIdPrefix 单一真相源\n- 修复工具来源推断（BrowserRolePolicy）在 v5 命名下永不命中 MCP 前缀的问题；全仓 mcp__ 过时口径同步清理（README/提示词/inspect 文案）\n- 宿主事件总线补上工具事件生产者：执行器 before/after 插槽派发 BEFORE/AFTER_TOOL_CALL(_FAILURE)（PluginEventPayloads 统一契约），OpenCode 钩子转发与 Claude Hooks 订阅真正收到事件",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.54"
     }
   ]
 }
