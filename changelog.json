@@ -1,28 +1,133 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-28T16:25:51Z",
+  "generatedAt": "2026-11-28T16:43:06Z",
   "latest": {
-    "versionName": "1.5.97",
-    "versionCode": 277,
-    "tag": "v1.5.97",
+    "versionName": "1.5.98",
+    "versionCode": 278,
+    "tag": "v1.5.98",
     "date": "2026-11-28",
-    "title": "v1.5.97 更新内容",
+    "title": "v1.5.98 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "terminal resource safety",
+        "title": "device control plane",
         "notes": [
-          "终端会话数量上限 16（SessionLimitReached 结构化报错）+ 满额驱逐最旧 IDLE（EXITED 优先于 READY，在用会话绝不驱逐）—— 失败循环反复建会话不再内存无界增长（#839）",
-          "onTrimMemory 接入终端子系统（ApexCoreService 转发）：RUNNING_LOW+ 驱逐超出保留数 4 的 IDLE 会话，与 close 同一回收链",
-          "PtySession 关闭补齐 setsid 守护孙进程清扫：信号梯度前 /proc children 递归快照后代，梯度后逐 pid SIGKILL 兜底（host 测试真机验证 setsid 守护进程被收编；util-linux setsid 孤儿形态为 pid 树不可达，与 Termux 同款边界如实记录）（#842）"
+          "DCP 设备控制面（S01–S10）：一句结构化意图（DeviceOps）卸载/停用应用、管理 /sdcard 文件、改系统设置，全程 dry-run 预演 + 确认令牌 + 审计回放",
+          "单一事实源 intents.json（31 意图：package×12 / file×9 / system×6 / probe×4），risk / argv / preflight / verify / rollback 全声明式；CI 新增 check_intents.py 结构门禁",
+          "argv 直调 Shizuku（IShizukuService.newProcess，uid=2000）—— 高危意图不再 `sh -c` 拼串，参数白名单拒绝 shell 元字符",
+          "不可逆操作强制 dry_run → confirm_token（HMAC 绑定 diff 指纹 + 5 分钟窗口）→ 执行前重探比对（TOCTOU 防护）；IS_SELF / DEVICE_ADMIN / IS_LAUNCHER 三守卫硬拒不可 BYPASS",
+          "文件操作默认软删（回收区 + undo_token）可撤销；写前自动备份；路径白名单（/sdcard、/storage/emulated/0、/data/local/tmp、app 私有目录）",
+          "DeviceCapability 能力自省（档位 / uid / supports / denies + 开通步骤）；Ubuntu guest 内 `apexctl device '<JSON>'` 与 Agent 侧同一执行面；PTY 里敲 pm 得到引导而非裸 not found",
+          "审计三链（preflight / approved / executed 同 auditId）+ DeviceAuditQuery 按 intent / decision / auditId 回放；旧 jsonl 完全兼容",
+          "feature flag `dcpEnabled` 默认关（设置 → 扩展与服务 → 设备控制面）：关闭时行为与旧版逐字节一致；AppUninstall / AppForceStop 委托后返回文本向后兼容",
+          "测试矩阵新增 11 个 JVM 测试文件（manifest 不变量 / 风险门矩阵 / 令牌绑定 / argv 注入拒绝 / 路径白名单 / diff 解析 / 审计兼容 / 桥往返 / 通道契约）；真机 NOT VERIFIED 清单见 docs/TESTING.md §9.3"
+        ]
+      },
+      {
+        "title": "hangs and caps",
+        "notes": [
+          "executeWithTimeout 子进程退出后排空改有界等待（BoundedDrain）：孙进程持有管道写端不再永久钉死工具线程，超时返回部分输出并如实标注（#843）",
+          "CodeRead 兑现文档承诺的单次 50KB 累计输出上限：逐行 UTF-8 字节记账，超限截断 + offset 续读提示（此前实测最坏 ~4MB，80 倍于承诺）（#830）",
+          "整模块删除 platform:persistence 死代码（PersistenceEngine/WatchdogWorker）：全仓库零调用、看门狗从未被调度且自检恒真 —— 保活实际由 CoreServiceGate（#236）+ START_STICKY + BootReceiver 承载（#832）"
+        ]
+      },
+      {
+        "title": "stream and plan reasoning fallback",
+        "notes": [
+          "流式收尾容错（流水式输出）：`[DONE]` 哨兵按 trim 后比对——部分网关发 `\"data: [DONE] \"`（尾随空格）时旧实现逐字节比对失败被当 JSON 解析失败丢帧，只用 `[DONE]` 收尾不发 `finish_reason` 的网关会被收尾守卫误报「SSE 流意外终止」（整轮完整回答被标为断流错误）。",
+          "SSE 分帧规范补齐：流首 UTF-8 BOM 剥离（不剥则第一个事件整帧静默丢失）+ 无冒号裸 `data` 字段按空值 data 行处理（旧实现当未知行丢弃）。",
+          "流式末帧正文兜底门控改用 delta 正文（baseText）判定：delta 只带搜索引用、正文挂在末帧 message 的网关形态下，旧门控因 content 已拼入引用而非空而跳过兜底导致正文永久丢失；兜底补正文时保留引用尾巴。",
+          "PLAN 模式 reasoning-only 兜底（EngineReasoningFallback 同族）：思考型模型把计划/反思整体写进 reasoning_content、正文恒空时，旧实现计划解析退化为单步 fallback、反思丢失、思考卡空壳——现以思考通道文本兜底，思考 chunk 流式透传（与 BUILD 循环「只有思考没有回答」修复同一根因的 PLAN 残留通道）。",
+          "思考信号分析器否定窗口修复：否定线索与风险词共用字的形态（「别删除」——线索「别删」重叠命中「删除」）旧窗口永远差一个字符导致抑制失效被误计分；窗口末端纳入命中词首字符。",
+          "文档与实现同步：AUTO 选档器评分表补齐 SPE-01 风险分层（强/弱/语境）与多步指示词实际词表；ThinkingModeController 移除已删除的 SPEC 档引用；PRoot MCP 启动器澄清 PROOT_TMP_DIR 容错边界（只补已声明键的目录）。"
+        ]
+      },
+      {
+        "title": "proot env key guard and thinking summary",
+        "notes": [
+          "PRoot 沙箱环境变量键守卫统一：`PRootEnvTrampoline` 新增 `isLegalKey` 单一事实源；MCP 沙箱启动器对配置里不合 trampoline 语法的键（含 `-`/`.` 等）以 `McpException` 显式失败——旧实现放行后由内部 `require` 抛 `IllegalArgumentException` 穿透异常契约，配置错误被当成内部错误上报。",
+          "TerminalExec Ubuntu 通道请求 env 键/值双守卫：键不合 trampoline 语法与值含换行/NUL 一致走诚实过滤并 WARN 留痕（旧实现只过滤值，非法键会以未捕获异常炸掉 spawn）。",
+          "内置顺序思考 MCP 收束语义：完成消息的步数改用思考链实际条数（`ThoughtChain.size`）——`totalThoughts` 是模型计划且允许中途调整，旧实现以最后一次声明的总步数收束会出现「共 5 步」却列出 3 条的自相矛盾摘要并写进对话上下文。"
+        ]
+      },
+      {
+        "title": "spec canon single source",
+        "notes": [
+          "口径单一真源（Spec Canon）落地：新增 `.spec/spec_canon.json`（238 / 77 / 228 / 41 / 14 / SDK 不变式的唯一出处）与 `scripts/check_spec_canon.py`（15 项检查，quality-gate 门禁执行）—— README / 徽章 / changelog / GitHub About 的口径漂移从「靠人肉同步必漏项」变成「CI 当场红灯」",
+          "README 首次同步 12 处机械替换：工具数 230+ → 238（正文 7 处 + 徽章 URL / alt）、发布线 v1.5.59 → `{{LATEST_RELEASE}}` 槽位、workflow 计数 18 → 19（3 处）、gate0.yml 补进 CI/CD 表格——历史片段与 changelog 的 228 补语义名标注（规划可见数 ≠ 静态注册总数）",
+          "发版流水线在消费 changelog 片段的同一提交里渲染 README「发布线」槽位为本版 tag——版本口径从此由发版流程自动同步（best-effort，渲染失败由下个 PR 的 spec-canon 门禁红灯兜底）",
+          "GitHub About 描述一次性对齐（109 → 238 tools；CI 只读校验 C15，迁移期 `--warn-description` 只告警）"
         ]
       }
     ],
-    "markdown": "- 终端会话数量上限 16（SessionLimitReached 结构化报错）+ 满额驱逐最旧 IDLE（EXITED 优先于 READY，在用会话绝不驱逐）—— 失败循环反复建会话不再内存无界增长（#839）\n- onTrimMemory 接入终端子系统（ApexCoreService 转发）：RUNNING_LOW+ 驱逐超出保留数 4 的 IDLE 会话，与 close 同一回收链\n- PtySession 关闭补齐 setsid 守护孙进程清扫：信号梯度前 /proc children 递归快照后代，梯度后逐 pid SIGKILL 兜底（host 测试真机验证 setsid 守护进程被收编；util-linux setsid 孤儿形态为 pid 树不可达，与 Termux 同款边界如实记录）（#842）",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.97"
+    "markdown": "- DCP 设备控制面（S01–S10）：一句结构化意图（DeviceOps）卸载/停用应用、管理 /sdcard 文件、改系统设置，全程 dry-run 预演 + 确认令牌 + 审计回放\n- 单一事实源 intents.json（31 意图：package×12 / file×9 / system×6 / probe×4），risk / argv / preflight / verify / rollback 全声明式；CI 新增 check_intents.py 结构门禁\n- argv 直调 Shizuku（IShizukuService.newProcess，uid=2000）—— 高危意图不再 `sh -c` 拼串，参数白名单拒绝 shell 元字符\n- 不可逆操作强制 dry_run → confirm_token（HMAC 绑定 diff 指纹 + 5 分钟窗口）→ 执行前重探比对（TOCTOU 防护）；IS_SELF / DEVICE_ADMIN / IS_LAUNCHER 三守卫硬拒不可 BYPASS\n- 文件操作默认软删（回收区 + undo_token）可撤销；写前自动备份；路径白名单（/sdcard、/storage/emulated/0、/data/local/tmp、app 私有目录）\n- DeviceCapability 能力自省（档位 / uid / supports / denies + 开通步骤）；Ubuntu guest 内 `apexctl device '<JSON>'` 与 Agent 侧同一执行面；PTY 里敲 pm 得到引导而非裸 not found\n- 审计三链（preflight / approved / executed 同 auditId）+ DeviceAuditQuery 按 intent / decision / auditId 回放；旧 jsonl 完全兼容\n- feature flag `dcpEnabled` 默认关（设置 → 扩展与服务 → 设备控制面）：关闭时行为与旧版逐字节一致；AppUninstall / AppForceStop 委托后返回文本向后兼容\n- 测试矩阵新增 11 个 JVM 测试文件（manifest 不变量 / 风险门矩阵 / 令牌绑定 / argv 注入拒绝 / 路径白名单 / diff 解析 / 审计兼容 / 桥往返 / 通道契约）；真机 NOT VERIFIED 清单见 docs/TESTING.md §9.3\n\n---\n\n- executeWithTimeout 子进程退出后排空改有界等待（BoundedDrain）：孙进程持有管道写端不再永久钉死工具线程，超时返回部分输出并如实标注（#843）\n- CodeRead 兑现文档承诺的单次 50KB 累计输出上限：逐行 UTF-8 字节记账，超限截断 + offset 续读提示（此前实测最坏 ~4MB，80 倍于承诺）（#830）\n- 整模块删除 platform:persistence 死代码（PersistenceEngine/WatchdogWorker）：全仓库零调用、看门狗从未被调度且自检恒真 —— 保活实际由 CoreServiceGate（#236）+ START_STICKY + BootReceiver 承载（#832）\n\n---\n\n- 流式收尾容错（流水式输出）：`[DONE]` 哨兵按 trim 后比对——部分网关发 `\"data: [DONE] \"`（尾随空格）时旧实现逐字节比对失败被当 JSON 解析失败丢帧，只用 `[DONE]` 收尾不发 `finish_reason` 的网关会被收尾守卫误报「SSE 流意外终止」（整轮完整回答被标为断流错误）。\n- SSE 分帧规范补齐：流首 UTF-8 BOM 剥离（不剥则第一个事件整帧静默丢失）+ 无冒号裸 `data` 字段按空值 data 行处理（旧实现当未知行丢弃）。\n- 流式末帧正文兜底门控改用 delta 正文（baseText）判定：delta 只带搜索引用、正文挂在末帧 message 的网关形态下，旧门控因 content 已拼入引用而非空而跳过兜底导致正文永久丢失；兜底补正文时保留引用尾巴。\n- PLAN 模式 reasoning-only 兜底（EngineReasoningFallback 同族）：思考型模型把计划/反思整体写进 reasoning_content、正文恒空时，旧实现计划解析退化为单步 fallback、反思丢失、思考卡空壳——现以思考通道文本兜底，思考 chunk 流式透传（与 BUILD 循环「只有思考没有回答」修复同一根因的 PLAN 残留通道）。\n- 思考信号分析器否定窗口修复：否定线索与风险词共用字的形态（「别删除」——线索「别删」重叠命中「删除」）旧窗口永远差一个字符导致抑制失效被误计分；窗口末端纳入命中词首字符。\n- 文档与实现同步：AUTO 选档器评分表补齐 SPE-01 风险分层（强/弱/语境）与多步指示词实际词表；ThinkingModeController 移除已删除的 SPEC 档引用；PRoot MCP 启动器澄清 PROOT_TMP_DIR 容错边界（只补已声明键的目录）。\n\n---\n\n- PRoot 沙箱环境变量键守卫统一：`PRootEnvTrampoline` 新增 `isLegalKey` 单一事实源；MCP 沙箱启动器对配置里不合 trampoline 语法的键（含 `-`/`.` 等）以 `McpException` 显式失败——旧实现放行后由内部 `require` 抛 `IllegalArgumentException` 穿透异常契约，配置错误被当成内部错误上报。\n- TerminalExec Ubuntu 通道请求 env 键/值双守卫：键不合 trampoline 语法与值含换行/NUL 一致走诚实过滤并 WARN 留痕（旧实现只过滤值，非法键会以未捕获异常炸掉 spawn）。\n- 内置顺序思考 MCP 收束语义：完成消息的步数改用思考链实际条数（`ThoughtChain.size`）——`totalThoughts` 是模型计划且允许中途调整，旧实现以最后一次声明的总步数收束会出现「共 5 步」却列出 3 条的自相矛盾摘要并写进对话上下文。\n\n---\n\n- 口径单一真源（Spec Canon）落地：新增 `.spec/spec_canon.json`（238 / 77 / 228 / 41 / 14 / SDK 不变式的唯一出处）与 `scripts/check_spec_canon.py`（15 项检查，quality-gate 门禁执行）—— README / 徽章 / changelog / GitHub About 的口径漂移从「靠人肉同步必漏项」变成「CI 当场红灯」\n- README 首次同步 12 处机械替换：工具数 230+ → 238（正文 7 处 + 徽章 URL / alt）、发布线 v1.5.59 → `{{LATEST_RELEASE}}` 槽位、workflow 计数 18 → 19（3 处）、gate0.yml 补进 CI/CD 表格——历史片段与 changelog 的 228 补语义名标注（规划可见数 ≠ 静态注册总数）\n- 发版流水线在消费 changelog 片段的同一提交里渲染 README「发布线」槽位为本版 tag——版本口径从此由发版流程自动同步（best-effort，渲染失败由下个 PR 的 spec-canon 门禁红灯兜底）\n- GitHub About 描述一次性对齐（109 → 238 tools；CI 只读校验 C15，迁移期 `--warn-description` 只告警）",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.98"
   },
   "history": [
+    {
+      "versionName": "1.5.98",
+      "versionCode": 278,
+      "tag": "v1.5.98",
+      "date": "2026-11-28",
+      "title": "v1.5.98 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "device control plane",
+          "notes": [
+            "DCP 设备控制面（S01–S10）：一句结构化意图（DeviceOps）卸载/停用应用、管理 /sdcard 文件、改系统设置，全程 dry-run 预演 + 确认令牌 + 审计回放",
+            "单一事实源 intents.json（31 意图：package×12 / file×9 / system×6 / probe×4），risk / argv / preflight / verify / rollback 全声明式；CI 新增 check_intents.py 结构门禁",
+            "argv 直调 Shizuku（IShizukuService.newProcess，uid=2000）—— 高危意图不再 `sh -c` 拼串，参数白名单拒绝 shell 元字符",
+            "不可逆操作强制 dry_run → confirm_token（HMAC 绑定 diff 指纹 + 5 分钟窗口）→ 执行前重探比对（TOCTOU 防护）；IS_SELF / DEVICE_ADMIN / IS_LAUNCHER 三守卫硬拒不可 BYPASS",
+            "文件操作默认软删（回收区 + undo_token）可撤销；写前自动备份；路径白名单（/sdcard、/storage/emulated/0、/data/local/tmp、app 私有目录）",
+            "DeviceCapability 能力自省（档位 / uid / supports / denies + 开通步骤）；Ubuntu guest 内 `apexctl device '<JSON>'` 与 Agent 侧同一执行面；PTY 里敲 pm 得到引导而非裸 not found",
+            "审计三链（preflight / approved / executed 同 auditId）+ DeviceAuditQuery 按 intent / decision / auditId 回放；旧 jsonl 完全兼容",
+            "feature flag `dcpEnabled` 默认关（设置 → 扩展与服务 → 设备控制面）：关闭时行为与旧版逐字节一致；AppUninstall / AppForceStop 委托后返回文本向后兼容",
+            "测试矩阵新增 11 个 JVM 测试文件（manifest 不变量 / 风险门矩阵 / 令牌绑定 / argv 注入拒绝 / 路径白名单 / diff 解析 / 审计兼容 / 桥往返 / 通道契约）；真机 NOT VERIFIED 清单见 docs/TESTING.md §9.3"
+          ]
+        },
+        {
+          "title": "hangs and caps",
+          "notes": [
+            "executeWithTimeout 子进程退出后排空改有界等待（BoundedDrain）：孙进程持有管道写端不再永久钉死工具线程，超时返回部分输出并如实标注（#843）",
+            "CodeRead 兑现文档承诺的单次 50KB 累计输出上限：逐行 UTF-8 字节记账，超限截断 + offset 续读提示（此前实测最坏 ~4MB，80 倍于承诺）（#830）",
+            "整模块删除 platform:persistence 死代码（PersistenceEngine/WatchdogWorker）：全仓库零调用、看门狗从未被调度且自检恒真 —— 保活实际由 CoreServiceGate（#236）+ START_STICKY + BootReceiver 承载（#832）"
+          ]
+        },
+        {
+          "title": "stream and plan reasoning fallback",
+          "notes": [
+            "流式收尾容错（流水式输出）：`[DONE]` 哨兵按 trim 后比对——部分网关发 `\"data: [DONE] \"`（尾随空格）时旧实现逐字节比对失败被当 JSON 解析失败丢帧，只用 `[DONE]` 收尾不发 `finish_reason` 的网关会被收尾守卫误报「SSE 流意外终止」（整轮完整回答被标为断流错误）。",
+            "SSE 分帧规范补齐：流首 UTF-8 BOM 剥离（不剥则第一个事件整帧静默丢失）+ 无冒号裸 `data` 字段按空值 data 行处理（旧实现当未知行丢弃）。",
+            "流式末帧正文兜底门控改用 delta 正文（baseText）判定：delta 只带搜索引用、正文挂在末帧 message 的网关形态下，旧门控因 content 已拼入引用而非空而跳过兜底导致正文永久丢失；兜底补正文时保留引用尾巴。",
+            "PLAN 模式 reasoning-only 兜底（EngineReasoningFallback 同族）：思考型模型把计划/反思整体写进 reasoning_content、正文恒空时，旧实现计划解析退化为单步 fallback、反思丢失、思考卡空壳——现以思考通道文本兜底，思考 chunk 流式透传（与 BUILD 循环「只有思考没有回答」修复同一根因的 PLAN 残留通道）。",
+            "思考信号分析器否定窗口修复：否定线索与风险词共用字的形态（「别删除」——线索「别删」重叠命中「删除」）旧窗口永远差一个字符导致抑制失效被误计分；窗口末端纳入命中词首字符。",
+            "文档与实现同步：AUTO 选档器评分表补齐 SPE-01 风险分层（强/弱/语境）与多步指示词实际词表；ThinkingModeController 移除已删除的 SPEC 档引用；PRoot MCP 启动器澄清 PROOT_TMP_DIR 容错边界（只补已声明键的目录）。"
+          ]
+        },
+        {
+          "title": "proot env key guard and thinking summary",
+          "notes": [
+            "PRoot 沙箱环境变量键守卫统一：`PRootEnvTrampoline` 新增 `isLegalKey` 单一事实源；MCP 沙箱启动器对配置里不合 trampoline 语法的键（含 `-`/`.` 等）以 `McpException` 显式失败——旧实现放行后由内部 `require` 抛 `IllegalArgumentException` 穿透异常契约，配置错误被当成内部错误上报。",
+            "TerminalExec Ubuntu 通道请求 env 键/值双守卫：键不合 trampoline 语法与值含换行/NUL 一致走诚实过滤并 WARN 留痕（旧实现只过滤值，非法键会以未捕获异常炸掉 spawn）。",
+            "内置顺序思考 MCP 收束语义：完成消息的步数改用思考链实际条数（`ThoughtChain.size`）——`totalThoughts` 是模型计划且允许中途调整，旧实现以最后一次声明的总步数收束会出现「共 5 步」却列出 3 条的自相矛盾摘要并写进对话上下文。"
+          ]
+        },
+        {
+          "title": "spec canon single source",
+          "notes": [
+            "口径单一真源（Spec Canon）落地：新增 `.spec/spec_canon.json`（238 / 77 / 228 / 41 / 14 / SDK 不变式的唯一出处）与 `scripts/check_spec_canon.py`（15 项检查，quality-gate 门禁执行）—— README / 徽章 / changelog / GitHub About 的口径漂移从「靠人肉同步必漏项」变成「CI 当场红灯」",
+            "README 首次同步 12 处机械替换：工具数 230+ → 238（正文 7 处 + 徽章 URL / alt）、发布线 v1.5.59 → `{{LATEST_RELEASE}}` 槽位、workflow 计数 18 → 19（3 处）、gate0.yml 补进 CI/CD 表格——历史片段与 changelog 的 228 补语义名标注（规划可见数 ≠ 静态注册总数）",
+            "发版流水线在消费 changelog 片段的同一提交里渲染 README「发布线」槽位为本版 tag——版本口径从此由发版流程自动同步（best-effort，渲染失败由下个 PR 的 spec-canon 门禁红灯兜底）",
+            "GitHub About 描述一次性对齐（109 → 238 tools；CI 只读校验 C15，迁移期 `--warn-description` 只告警）"
+          ]
+        }
+      ],
+      "markdown": "- DCP 设备控制面（S01–S10）：一句结构化意图（DeviceOps）卸载/停用应用、管理 /sdcard 文件、改系统设置，全程 dry-run 预演 + 确认令牌 + 审计回放\n- 单一事实源 intents.json（31 意图：package×12 / file×9 / system×6 / probe×4），risk / argv / preflight / verify / rollback 全声明式；CI 新增 check_intents.py 结构门禁\n- argv 直调 Shizuku（IShizukuService.newProcess，uid=2000）—— 高危意图不再 `sh -c` 拼串，参数白名单拒绝 shell 元字符\n- 不可逆操作强制 dry_run → confirm_token（HMAC 绑定 diff 指纹 + 5 分钟窗口）→ 执行前重探比对（TOCTOU 防护）；IS_SELF / DEVICE_ADMIN / IS_LAUNCHER 三守卫硬拒不可 BYPASS\n- 文件操作默认软删（回收区 + undo_token）可撤销；写前自动备份；路径白名单（/sdcard、/storage/emulated/0、/data/local/tmp、app 私有目录）\n- DeviceCapability 能力自省（档位 / uid / supports / denies + 开通步骤）；Ubuntu guest 内 `apexctl device '<JSON>'` 与 Agent 侧同一执行面；PTY 里敲 pm 得到引导而非裸 not found\n- 审计三链（preflight / approved / executed 同 auditId）+ DeviceAuditQuery 按 intent / decision / auditId 回放；旧 jsonl 完全兼容\n- feature flag `dcpEnabled` 默认关（设置 → 扩展与服务 → 设备控制面）：关闭时行为与旧版逐字节一致；AppUninstall / AppForceStop 委托后返回文本向后兼容\n- 测试矩阵新增 11 个 JVM 测试文件（manifest 不变量 / 风险门矩阵 / 令牌绑定 / argv 注入拒绝 / 路径白名单 / diff 解析 / 审计兼容 / 桥往返 / 通道契约）；真机 NOT VERIFIED 清单见 docs/TESTING.md §9.3\n\n---\n\n- executeWithTimeout 子进程退出后排空改有界等待（BoundedDrain）：孙进程持有管道写端不再永久钉死工具线程，超时返回部分输出并如实标注（#843）\n- CodeRead 兑现文档承诺的单次 50KB 累计输出上限：逐行 UTF-8 字节记账，超限截断 + offset 续读提示（此前实测最坏 ~4MB，80 倍于承诺）（#830）\n- 整模块删除 platform:persistence 死代码（PersistenceEngine/WatchdogWorker）：全仓库零调用、看门狗从未被调度且自检恒真 —— 保活实际由 CoreServiceGate（#236）+ START_STICKY + BootReceiver 承载（#832）\n\n---\n\n- 流式收尾容错（流水式输出）：`[DONE]` 哨兵按 trim 后比对——部分网关发 `\"data: [DONE] \"`（尾随空格）时旧实现逐字节比对失败被当 JSON 解析失败丢帧，只用 `[DONE]` 收尾不发 `finish_reason` 的网关会被收尾守卫误报「SSE 流意外终止」（整轮完整回答被标为断流错误）。\n- SSE 分帧规范补齐：流首 UTF-8 BOM 剥离（不剥则第一个事件整帧静默丢失）+ 无冒号裸 `data` 字段按空值 data 行处理（旧实现当未知行丢弃）。\n- 流式末帧正文兜底门控改用 delta 正文（baseText）判定：delta 只带搜索引用、正文挂在末帧 message 的网关形态下，旧门控因 content 已拼入引用而非空而跳过兜底导致正文永久丢失；兜底补正文时保留引用尾巴。\n- PLAN 模式 reasoning-only 兜底（EngineReasoningFallback 同族）：思考型模型把计划/反思整体写进 reasoning_content、正文恒空时，旧实现计划解析退化为单步 fallback、反思丢失、思考卡空壳——现以思考通道文本兜底，思考 chunk 流式透传（与 BUILD 循环「只有思考没有回答」修复同一根因的 PLAN 残留通道）。\n- 思考信号分析器否定窗口修复：否定线索与风险词共用字的形态（「别删除」——线索「别删」重叠命中「删除」）旧窗口永远差一个字符导致抑制失效被误计分；窗口末端纳入命中词首字符。\n- 文档与实现同步：AUTO 选档器评分表补齐 SPE-01 风险分层（强/弱/语境）与多步指示词实际词表；ThinkingModeController 移除已删除的 SPEC 档引用；PRoot MCP 启动器澄清 PROOT_TMP_DIR 容错边界（只补已声明键的目录）。\n\n---\n\n- PRoot 沙箱环境变量键守卫统一：`PRootEnvTrampoline` 新增 `isLegalKey` 单一事实源；MCP 沙箱启动器对配置里不合 trampoline 语法的键（含 `-`/`.` 等）以 `McpException` 显式失败——旧实现放行后由内部 `require` 抛 `IllegalArgumentException` 穿透异常契约，配置错误被当成内部错误上报。\n- TerminalExec Ubuntu 通道请求 env 键/值双守卫：键不合 trampoline 语法与值含换行/NUL 一致走诚实过滤并 WARN 留痕（旧实现只过滤值，非法键会以未捕获异常炸掉 spawn）。\n- 内置顺序思考 MCP 收束语义：完成消息的步数改用思考链实际条数（`ThoughtChain.size`）——`totalThoughts` 是模型计划且允许中途调整，旧实现以最后一次声明的总步数收束会出现「共 5 步」却列出 3 条的自相矛盾摘要并写进对话上下文。\n\n---\n\n- 口径单一真源（Spec Canon）落地：新增 `.spec/spec_canon.json`（238 / 77 / 228 / 41 / 14 / SDK 不变式的唯一出处）与 `scripts/check_spec_canon.py`（15 项检查，quality-gate 门禁执行）—— README / 徽章 / changelog / GitHub About 的口径漂移从「靠人肉同步必漏项」变成「CI 当场红灯」\n- README 首次同步 12 处机械替换：工具数 230+ → 238（正文 7 处 + 徽章 URL / alt）、发布线 v1.5.59 → `{{LATEST_RELEASE}}` 槽位、workflow 计数 18 → 19（3 处）、gate0.yml 补进 CI/CD 表格——历史片段与 changelog 的 228 补语义名标注（规划可见数 ≠ 静态注册总数）\n- 发版流水线在消费 changelog 片段的同一提交里渲染 README「发布线」槽位为本版 tag——版本口径从此由发版流程自动同步（best-effort，渲染失败由下个 PR 的 spec-canon 门禁红灯兜底）\n- GitHub About 描述一次性对齐（109 → 238 tools；CI 只读校验 C15，迁移期 `--warn-description` 只告警）",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.98"
+    },
     {
       "versionName": "1.5.97",
       "versionCode": 277,
@@ -1273,26 +1378,6 @@
       ],
       "markdown": "- 新增显式工具 `TerminalPRootSmoke`（非只读）在 PRoot 已 READY 时运行一次 5 秒上限的 `/bin/true` 冒烟探针，结果缓存 10 分钟；`TerminalBackends` 保持纯只读发现，不执行也不显示探针结果。超时或 SIGTRAP/SIGSYS 只提示 ptrace 限制**可能**存在，建议用户在已获 Root 授权时显式选择 chroot，绝不自动切换。\n- 环境摘要新增 `chroot_ready` 可见性旗标：后端 Ready 为 on（仅 stat/cache 可用性，不代表 su 已授权）、确实找不到 su 为 off；rootfs 未就绪/明确授权拒绝/其它异常则省略（unknown、fail-open），不将旗标设为任何工具的必需前提。\n- 探针在取消时强杀子进程，rootfs 生命周期变化会失效缓存；`RiskAwareToolGate` 的默认确认面为唯一运行门禁，真实 Android/OEM ptrace/Root 行为仍需真机验证。",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.49"
-    },
-    {
-      "versionName": "1.5.48",
-      "versionCode": 228,
-      "tag": "v1.5.48",
-      "date": "2026-11-13",
-      "title": "v1.5.48 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "t99 su auth",
-          "notes": [
-            "让 chroot 与权限检测识别同一批 su 路径，避免 KernelSU/APatch 设备误报不可用。",
-            "明确区分 su 存在与已获授权；拒绝授权时提供修复指引，避免反复尝试失败会话。"
-          ]
-        }
-      ],
-      "markdown": "- 让 chroot 与权限检测识别同一批 su 路径，避免 KernelSU/APatch 设备误报不可用。\n- 明确区分 su 存在与已获授权；拒绝授权时提供修复指引，避免反复尝试失败会话。",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.48"
     }
   ]
 }
