@@ -1,28 +1,47 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-28T18:10:06Z",
+  "generatedAt": "2026-11-28T18:32:06Z",
   "latest": {
-    "versionName": "1.5.102",
-    "versionCode": 282,
-    "tag": "v1.5.102",
+    "versionName": "1.5.103",
+    "versionCode": 283,
+    "tag": "v1.5.103",
     "date": "2026-11-28",
-    "title": "v1.5.102 更新内容",
+    "title": "v1.5.103 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "security batch p2",
+        "title": "toast convergence",
         "notes": [
-          "BrowserNavigate 工具边界新增危险 scheme 拦截（#833）：javascript:/vbscript:（代码执行）、file:/content:（本地文件触达）、intent:（组件穿透）、data:（内嵌数据）结构化拒绝，与 IntentTools DeepLinkSchemeGuard（#460）同一名单同一纪律；host:port / 裸域名交由引擎层判定不误伤；execute 与 executeStream 双路径同口径接线，流式路径不旁路",
-          "浏览器平台模块测试破冰（#785 部分）：BrowserNavigateUrlGuardTest 五组契约用例（放行面 / 拦截面 / 大小写不敏感 / 退化输入不崩 / 拒绝消息含修复指引）",
-          "自建协程域收尾（#834）：McpToolRegistrar / SkillHotReloader / GuestBridgeService / MCP 监督器 / 日志导出五处裸 `CoroutineScope(SupervisorJob() + …)` 统一迁移 AppScopes 工厂（io/default），scope 内未捕获异常从「直达线程 UEH 杀进程」收敛为「AppLogger 留痕 + 进程存活」"
+          "反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）",
+          "非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支"
         ]
       }
     ],
-    "markdown": "- BrowserNavigate 工具边界新增危险 scheme 拦截（#833）：javascript:/vbscript:（代码执行）、file:/content:（本地文件触达）、intent:（组件穿透）、data:（内嵌数据）结构化拒绝，与 IntentTools DeepLinkSchemeGuard（#460）同一名单同一纪律；host:port / 裸域名交由引擎层判定不误伤；execute 与 executeStream 双路径同口径接线，流式路径不旁路\n- 浏览器平台模块测试破冰（#785 部分）：BrowserNavigateUrlGuardTest 五组契约用例（放行面 / 拦截面 / 大小写不敏感 / 退化输入不崩 / 拒绝消息含修复指引）\n- 自建协程域收尾（#834）：McpToolRegistrar / SkillHotReloader / GuestBridgeService / MCP 监督器 / 日志导出五处裸 `CoroutineScope(SupervisorJob() + …)` 统一迁移 AppScopes 工厂（io/default），scope 内未捕获异常从「直达线程 UEH 杀进程」收敛为「AppLogger 留痕 + 进程存活」",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.102"
+    "markdown": "- 反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）\n- 非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.103"
   },
   "history": [
+    {
+      "versionName": "1.5.103",
+      "versionCode": 283,
+      "tag": "v1.5.103",
+      "date": "2026-11-28",
+      "title": "v1.5.103 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "toast convergence",
+          "notes": [
+            "反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）",
+            "非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支"
+          ]
+        }
+      ],
+      "markdown": "- 反馈通道收敛闭环（#780）：组合内 10 处裸 Toast.makeText 迁移统一 Snackbar 通道（LocalFeedbackController）—— 单模型提示 / MCP token 复制 / 更新下载开始与失败 / 关于页彩蛋 / 无浏览器提示（AboutScreen 与 ChangelogDialog 的 openUrl/openInBrowser 加可选 feedback 参数，孤立复用回退 Toast 不静默）/ APK 安装启动 / 上下文复制 / 长任务导出失败（走 VM 层 showError，顺带消化两处硬编码文案）\n- 非组合宿主保留 Toast 的三个合法例外（注释说明）：FileOpener（静态 util 无组合宿主）、CyberNeonBallManager（悬浮球非 Compose 树）、ChangelogDialog openInBrowser 未传 feedback 的回退分支",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.103"
+    },
     {
       "versionName": "1.5.102",
       "versionCode": 282,
@@ -1288,20 +1307,6 @@
       ],
       "markdown": "- 「装完 ≠ 生效」收尾（Phase 6.5）：ExtensionInstall 装后自动启动/注册——opencode 插件装完 Worker 即起、工具即注册（卸载自动停），DSH 能力快照转一等工具（冷启动执行，快照过期拒绝注册）\n- Claude 插件安装链接入兼容层：hooks.json 装后自动挂接（宿主工具事件 → 官方 stdin JSON 协议沙箱执行）、.mcp.json 装后自动注册（默认停用，McpConnect 显式连接）、.lsp.json 诚实报告\n- 修复 MCP 服务器指引（initialize.instructions）从不注入的缺陷：注入前缀 `mcp__<slug>__` 与 v5 实际注册 id `Mcp{Server}{Tool}` 不匹配（6/6 样本失败），统一到 McpToolNaming.serverIdPrefix 单一真相源\n- 修复工具来源推断（BrowserRolePolicy）在 v5 命名下永不命中 MCP 前缀的问题；全仓 mcp__ 过时口径同步清理（README/提示词/inspect 文案）\n- 宿主事件总线补上工具事件生产者：执行器 before/after 插槽派发 BEFORE/AFTER_TOOL_CALL(_FAILURE)（PluginEventPayloads 统一契约），OpenCode 钩子转发与 Claude Hooks 订阅真正收到事件",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.54"
-    },
-    {
-      "versionName": "1.5.53",
-      "versionCode": 233,
-      "tag": "v1.5.53",
-      "date": "2026-11-14",
-      "title": "v1.5.53 更新内容",
-      "notes": [
-        "例行版本更新与稳定性改进。"
-      ],
-      "images": [],
-      "pr": [],
-      "markdown": "例行版本更新与稳定性改进。",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.53"
     }
   ]
 }
