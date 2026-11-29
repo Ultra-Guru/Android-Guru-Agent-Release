@@ -1,27 +1,49 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-29T07:46:29Z",
+  "generatedAt": "2026-11-29T08:01:32Z",
   "latest": {
-    "versionName": "1.5.108",
-    "versionCode": 288,
-    "tag": "v1.5.108",
+    "versionName": "1.5.109",
+    "versionCode": 289,
+    "tag": "v1.5.109",
     "date": "2026-11-29",
-    "title": "v1.5.108 更新内容",
+    "title": "v1.5.109 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "mcp transport cancel p4",
+        "title": "mcp schema retry p5",
         "notes": [
-          "MCP HTTP 传输改为可取消执行：用户点「停止」后协程取消即时送达（旧实现阻塞 IO 线程钉死到 60s 读超时，取消形同虚设）；与 LLM 流式通道同款 enqueue + suspendCancellableCoroutine 纪律",
-          "McpConnect 新增 SSRF 防护：内网 / 保留网段 / 云元数据地址（169.254.169.254 等）不再可被模型自由连接（prompt injection 探测通道关闭）；localhost/127.0.0.1 本地桥接服务器不受影响（文档明示的合法用法）"
+          "工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum",
+          "超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状",
+          "引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试"
         ]
       }
     ],
-    "markdown": "- MCP HTTP 传输改为可取消执行：用户点「停止」后协程取消即时送达（旧实现阻塞 IO 线程钉死到 60s 读超时，取消形同虚设）；与 LLM 流式通道同款 enqueue + suspendCancellableCoroutine 纪律\n- McpConnect 新增 SSRF 防护：内网 / 保留网段 / 云元数据地址（169.254.169.254 等）不再可被模型自由连接（prompt injection 探测通道关闭）；localhost/127.0.0.1 本地桥接服务器不受影响（文档明示的合法用法）",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.108"
+    "markdown": "- 工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum\n- 超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状\n- 引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.109"
   },
   "history": [
+    {
+      "versionName": "1.5.109",
+      "versionCode": 289,
+      "tag": "v1.5.109",
+      "date": "2026-11-29",
+      "title": "v1.5.109 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "mcp schema retry p5",
+          "notes": [
+            "工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum",
+            "超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状",
+            "引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试"
+          ]
+        }
+      ],
+      "markdown": "- 工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum\n- 超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状\n- 引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.109"
+    },
     {
       "versionName": "1.5.108",
       "versionCode": 288,
@@ -1321,27 +1343,6 @@
       ],
       "markdown": "- 修复 MCP 命名契约残余失配：权限常规能力前缀表补 `Mcp`（v5 工具 id `Mcp{Server}{Tool}` 在 ACCEPT_EDITS 下曾被误判非常规能力），权限规则示例口径对齐 `McpGithub*` 通配\n- MCP 服务器使用指引（initialize.instructions）注入链经兄弟库（apex-kit-standard）过滤语义实证确认接通\n- 工具计数口径对齐实测：静态注册 238（工具全景表分项相加实数）/ CORE 常驻 77；README 版本口径更新至 v1.5.59\n- 技能系统口径修正：四型（Composite / Prompt / Script / Connector）、随包内置 3 个技能\n- 扩展生态矩阵如实升级：DSH 工具面 SUPPORTED（快照转一等工具已接线，真机 P0 待验证如实标注）；Claude hooks / .mcp.json 装后自动挂接 SUPPORTED；MCP resources 注释改如实（客户端未实现该协议方法）",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.60"
-    },
-    {
-      "versionName": "1.5.59",
-      "versionCode": 239,
-      "tag": "v1.5.59",
-      "date": "2026-11-14",
-      "title": "v1.5.59 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "skin immediate apply",
-          "notes": [
-            "皮肤 / 输出风格切换**立即生效**：默认档（AUTO）与「立即」档全机型空闲时即时换皮，不再「切了没反应」（原 MID/LOW 机型要等新对话才生效）——修复「切到 Rikka 再切回默认，界面仍是 Rikka」的观感问题",
-            "任务运行中切换：改动自动挂起、本轮回复收束后生效；输入栏上方新增提示条「外观已切换 · 本轮收束后生效」，配「立即应用」（中止本轮立即换皮）与「撤销」（回滚改动）两个显式动作",
-            "「新对话生效」保留为显式选项（生效方式三档不变）；推理配置（逻辑线 / 思考档位 / 人设）维持本轮冻结、下一轮生效的既有快照语义"
-          ]
-        }
-      ],
-      "markdown": "- 皮肤 / 输出风格切换**立即生效**：默认档（AUTO）与「立即」档全机型空闲时即时换皮，不再「切了没反应」（原 MID/LOW 机型要等新对话才生效）——修复「切到 Rikka 再切回默认，界面仍是 Rikka」的观感问题\n- 任务运行中切换：改动自动挂起、本轮回复收束后生效；输入栏上方新增提示条「外观已切换 · 本轮收束后生效」，配「立即应用」（中止本轮立即换皮）与「撤销」（回滚改动）两个显式动作\n- 「新对话生效」保留为显式选项（生效方式三档不变）；推理配置（逻辑线 / 思考档位 / 人设）维持本轮冻结、下一轮生效的既有快照语义",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.59"
     }
   ]
 }
