@@ -1,28 +1,51 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-28T18:49:33Z",
+  "generatedAt": "2026-11-29T04:00:14Z",
   "latest": {
-    "versionName": "1.5.104",
-    "versionCode": 284,
-    "tag": "v1.5.104",
-    "date": "2026-11-28",
-    "title": "v1.5.104 更新内容",
+    "versionName": "1.5.105",
+    "versionCode": 285,
+    "tag": "v1.5.105",
+    "date": "2026-11-29",
+    "title": "v1.5.105 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "notif deeplink p2",
+        "title": "stream cycle checkpoint p3",
         "notes": [
-          "任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）",
-          "Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文",
-          "AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras"
+          "验证轮次折叠不再吞掉轮外工具胶囊：编辑与 lint/测试之间夹着的读取 / 命令 / 搜索胶囊此前随轮次收口整颗消失（既不进轮次明细也不留时间轴，重启后同样丢失），现在原位保留",
+          "会话恢复修复两处：网页搜索胶囊重启后不再退化成 MCP 胶囊（图标 / 族色 / 点击路由恢复正确）；读取行号范围与 +N/−M 增删行徽标随检查点持久化，恢复后不再清零",
+          "流式代码窗光标不再逐行回跳：模型每写完一行（内容以换行收尾）时「▍」此前会跳回上一行行尾、下一字符到达再跳回，现在停在新的空行上",
+          "默认流水时间轴的运行中胶囊耗时在静默执行期（sleep / 慢速 MCP）持续走表，不再冻结在最后一次事件时刻"
         ]
       }
     ],
-    "markdown": "- 任务完成通知点击直达目的地（#779）：Coding 任务跑完点通知不再只落主界面 —— PendingIntent 携带路由 extras（EXTRA_NAV_ROUTE），MainActivity 冷启动（onCreate）与后台存活（singleTop onNewIntent）双路径解析，经 AppNavigationBridge 入队真实压栈导航（StateFlow 持留，UI 未组合也不丢请求）\n- Coding 工位完成通知带 route=\"code\"：点击直达 Coding 工位结果上下文\n- AppNavigationBridge 白名单加 \"code\"（DrawerDestination.Code.route 镜像补齐；AppScreenOpen 工具描述同步——「回到 Coding 工位」成为合法请求）；PendingIntent requestCode 按 route 区分，不同目的地通知不互相覆盖 extras",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.104"
+    "markdown": "- 验证轮次折叠不再吞掉轮外工具胶囊：编辑与 lint/测试之间夹着的读取 / 命令 / 搜索胶囊此前随轮次收口整颗消失（既不进轮次明细也不留时间轴，重启后同样丢失），现在原位保留\n- 会话恢复修复两处：网页搜索胶囊重启后不再退化成 MCP 胶囊（图标 / 族色 / 点击路由恢复正确）；读取行号范围与 +N/−M 增删行徽标随检查点持久化，恢复后不再清零\n- 流式代码窗光标不再逐行回跳：模型每写完一行（内容以换行收尾）时「▍」此前会跳回上一行行尾、下一字符到达再跳回，现在停在新的空行上\n- 默认流水时间轴的运行中胶囊耗时在静默执行期（sleep / 慢速 MCP）持续走表，不再冻结在最后一次事件时刻",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.105"
   },
   "history": [
+    {
+      "versionName": "1.5.105",
+      "versionCode": 285,
+      "tag": "v1.5.105",
+      "date": "2026-11-29",
+      "title": "v1.5.105 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "stream cycle checkpoint p3",
+          "notes": [
+            "验证轮次折叠不再吞掉轮外工具胶囊：编辑与 lint/测试之间夹着的读取 / 命令 / 搜索胶囊此前随轮次收口整颗消失（既不进轮次明细也不留时间轴，重启后同样丢失），现在原位保留",
+            "会话恢复修复两处：网页搜索胶囊重启后不再退化成 MCP 胶囊（图标 / 族色 / 点击路由恢复正确）；读取行号范围与 +N/−M 增删行徽标随检查点持久化，恢复后不再清零",
+            "流式代码窗光标不再逐行回跳：模型每写完一行（内容以换行收尾）时「▍」此前会跳回上一行行尾、下一字符到达再跳回，现在停在新的空行上",
+            "默认流水时间轴的运行中胶囊耗时在静默执行期（sleep / 慢速 MCP）持续走表，不再冻结在最后一次事件时刻"
+          ]
+        }
+      ],
+      "markdown": "- 验证轮次折叠不再吞掉轮外工具胶囊：编辑与 lint/测试之间夹着的读取 / 命令 / 搜索胶囊此前随轮次收口整颗消失（既不进轮次明细也不留时间轴，重启后同样丢失），现在原位保留\n- 会话恢复修复两处：网页搜索胶囊重启后不再退化成 MCP 胶囊（图标 / 族色 / 点击路由恢复正确）；读取行号范围与 +N/−M 增删行徽标随检查点持久化，恢复后不再清零\n- 流式代码窗光标不再逐行回跳：模型每写完一行（内容以换行收尾）时「▍」此前会跳回上一行行尾、下一字符到达再跳回，现在停在新的空行上\n- 默认流水时间轴的运行中胶囊耗时在静默执行期（sleep / 慢速 MCP）持续走表，不再冻结在最后一次事件时刻",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.105"
+    },
     {
       "versionName": "1.5.104",
       "versionCode": 284,
@@ -1292,20 +1315,6 @@
       "pr": [],
       "markdown": "例行版本更新与稳定性改进。",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.56"
-    },
-    {
-      "versionName": "1.5.55",
-      "versionCode": 235,
-      "tag": "v1.5.55",
-      "date": "2026-11-14",
-      "title": "v1.5.55 更新内容",
-      "notes": [
-        "例行版本更新与稳定性改进。"
-      ],
-      "images": [],
-      "pr": [],
-      "markdown": "例行版本更新与稳定性改进。",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.55"
     }
   ]
 }
