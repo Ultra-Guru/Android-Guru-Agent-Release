@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T08:12:46Z",
-  "latestTag": "v1.5.109",
+  "generatedAt": "2026-12-05T13:27:21Z",
+  "latestTag": "v1.5.110",
   "patches": [
     {
       "variant": "arm64",
@@ -37569,6 +37569,166 @@
       "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.109/patch_universal_v1.5.99_to_v1.5.109.vcdiff",
       "sizeBytes": 10470778,
       "sha256": "1f6347c0e29fd690d3104bf6bb9f88ee6fa71d8559802d9845c1b135a3034d11"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.109",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.109_to_v1.5.110.vcdiff",
+      "sizeBytes": 9772546,
+      "sha256": "ae8bc5290f6135abb5638809fe472011053d8108381df22e3e444d18ea36d9e5"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.109",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.109_to_v1.5.110.vcdiff",
+      "sizeBytes": 9791497,
+      "sha256": "18fceb5e0970a4bec7abb417a32d7a84bbe063940ee7873a0d7dabae04f5d82a"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.108",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.108_to_v1.5.110.vcdiff",
+      "sizeBytes": 10110872,
+      "sha256": "d883be64d8b4135581d79a0d5ce7e7855fcfd87b5bab94bfe037187946025d43"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.108",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.108_to_v1.5.110.vcdiff",
+      "sizeBytes": 10088206,
+      "sha256": "98b94f1d3ba057802ae8aa0e859ac1297a5c7e89c6dad6c1a385e86e21c6093f"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.107",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.107_to_v1.5.110.vcdiff",
+      "sizeBytes": 8585459,
+      "sha256": "646177d754dbde0366f531d0158ddaca89865044a8afdeecfd17c9043c6500c5"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.107",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.107_to_v1.5.110.vcdiff",
+      "sizeBytes": 8609022,
+      "sha256": "e94d1ebe592514b5c2f6bbbad7f3725dfa3b07d0fd33bf10edaad8e69261529a"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.106",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.106_to_v1.5.110.vcdiff",
+      "sizeBytes": 10399753,
+      "sha256": "ad4d4106488377902dae0367794456190524dbf7bb497790068ceea9d7a1d001"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.106",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.106_to_v1.5.110.vcdiff",
+      "sizeBytes": 10386496,
+      "sha256": "cb9a4d6ac01b501725d5add99b967e62fb87ab033536cf1e6a68deb796d4bdd3"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.105",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.105_to_v1.5.110.vcdiff",
+      "sizeBytes": 10428568,
+      "sha256": "abe3078c3fcff3b0e1a45493f328f66217876e6df85751e5b06c8970e2d8b72d"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.105",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.105_to_v1.5.110.vcdiff",
+      "sizeBytes": 10374278,
+      "sha256": "f408cc17ece050c3a6cd90a98e670485afc26dc3669b66096f18b85ac7393859"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.104",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.104_to_v1.5.110.vcdiff",
+      "sizeBytes": 10448010,
+      "sha256": "14243fa38131619902fa6cbc3956ac4be412dc323de9532468fcfd7dbfbb0e33"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.104",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.104_to_v1.5.110.vcdiff",
+      "sizeBytes": 10466819,
+      "sha256": "ddecc40d7f6fa4554f064f5f9e1fd2f966110620691fc8ce6765ebf9a4a2aa65"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.103",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.103_to_v1.5.110.vcdiff",
+      "sizeBytes": 10434083,
+      "sha256": "d32079be56d0502c38937de8b694970384f08d2a925d60b08639a233c9d25d14"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.103",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.103_to_v1.5.110.vcdiff",
+      "sizeBytes": 10427799,
+      "sha256": "4b4b68c1d308d1dcbaad8fd7e2e9dbf5548e914f34beb95130f6fbfa5ecba980"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.102",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.102_to_v1.5.110.vcdiff",
+      "sizeBytes": 10441931,
+      "sha256": "34bb5042828a307c5e7277126657e4eab44d6415a870940f0b01ee72eb4e4fc4"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.102",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.102_to_v1.5.110.vcdiff",
+      "sizeBytes": 10465668,
+      "sha256": "2b15dc5f310fcf1e25a9de2a12c0801226eef32d12ff9b38286f420b5cd7fb91"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.101",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.101_to_v1.5.110.vcdiff",
+      "sizeBytes": 10444470,
+      "sha256": "f5a521668be500b7d5569827dd326ad1d1271ec97bf0a5546b3434d996d2d8a2"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.101",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.101_to_v1.5.110.vcdiff",
+      "sizeBytes": 10469112,
+      "sha256": "85061f5a8e5a1ccff284bb98cf5679f085f61534ff8902890996f704590a0eea"
+    },
+    {
+      "variant": "arm64",
+      "fromTag": "v1.5.100",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_arm64_v1.5.100_to_v1.5.110.vcdiff",
+      "sizeBytes": 10452024,
+      "sha256": "1f5a2c65aa2747fc9a50708f9a40863f620426feaf81c299628c35f7ad78d7dc"
+    },
+    {
+      "variant": "universal",
+      "fromTag": "v1.5.100",
+      "toTag": "v1.5.110",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.110/patch_universal_v1.5.100_to_v1.5.110.vcdiff",
+      "sizeBytes": 10457129,
+      "sha256": "df2dedd08311cb7be2a7e1dc48193099ead98cd6f3db042de10fb20f23c119de"
     }
   ]
 }

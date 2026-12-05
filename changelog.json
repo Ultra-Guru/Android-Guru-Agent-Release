@@ -1,28 +1,67 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-11-29T08:01:32Z",
+  "generatedAt": "2026-12-05T13:11:23Z",
   "latest": {
-    "versionName": "1.5.109",
-    "versionCode": 289,
-    "tag": "v1.5.109",
-    "date": "2026-11-29",
-    "title": "v1.5.109 更新内容",
+    "versionName": "1.5.110",
+    "versionCode": 290,
+    "tag": "v1.5.110",
+    "date": "2026-12-05",
+    "title": "v1.5.110 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "mcp schema retry p5",
+        "title": "mcode kernel p0",
         "notes": [
-          "工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum",
-          "超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状",
-          "引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试"
+          "新增 `:core:mcode-kernel`（Mcode 推理内核，RK-Spec 1.2.1）：纯 Kotlin JVM 契约库 —— 内核协议 v2（流式 Action 事件 / 取消 N-09 / AskUser 澄清 / 三级终态以验证器为准）、SGC-Loop 七阶段（循环顶 RefreshAssembly、StateBelief/GoalDelta 接地、PlanDeltaValidator L1/L2/L3 + 四级降级、Align hint-only、ConsentLedger 唯一账本、RunBudget 四类计数）",
+          "闭环契约夹具 Kotlin 移植：`mcode_contracts` 的 Q-01（StreamAccumulator：index 主键 / id 迟到回填 / 终止信号不硬编码 / thinking signature 原样）、Q-02（五类畸形 PlanDelta 100% 不派发）、Q-07（ResumeBundle + 重放六不变量 + receipt_id 幂等）、INV-01 / INV-05 / C1 静态复核",
+          "Spec 2.2 修订落地：统一错误分类表（五套词汇 → CauseCode）、六层命名验证器（L0–L5）、CapabilitySnapshot 乐观并发（CAPABILITY_LOST）、TaskJournal 增执行器版本指纹（stale_checkpoint）、双 APK 信任（同签名 signature permission 主路径 + N/N-1 配对矩阵）、ToolAggregator 规划器补缺（命名空间 / definition_hash pin / 冲突检测 / requiredCapabilities 装配）",
+          "CI：`ci.yml` app-compile 加入 `:core:mcode-kernel:test` 与对账清单；static-analysis 增加 kotlinc 镜像编译步骤"
+        ]
+      },
+      {
+        "title": "test raw string regex",
+        "notes": [
+          "修复 `ToolSystemV4CatalogTest > ref and defs are inlined with cycle cut` 的 CI 红灯：断言正则 `Regex(\"\"\"\"v\":\"\"\"\")` 的四引号 raw string 实际模式是 `\"v\":`（多吞一个尾引号），对 `\"v\":{` 永远计 0 —— sanitizer 输出本身正确（双引用各自展开 + 环切断），改用显式转义 `Regex(\"\\\"v\\\":\")`",
+          "同款潜在坑一并消除：`RegexToolTest` 的 `\"user\":` 计数正则（因 user 值恒为字符串而碰巧通过）",
+          "AGENTS.md Kotlin 陷阱清单追加第 6 条「四引号 raw string 吞引号」"
         ]
       }
     ],
-    "markdown": "- 工具 schema 净化升级为形状保真：$ref/$defs 内联（环引用切断，参照 rikkahub 的同款教训——Gemini 与严格网关直接拒绝 $ref，旧实现整个丢弃后参数形状成空、模型只能瞎猜）；type 数组归一为 anyOf；oneOf 归一为 anyOf；allOf 就地深合并；const 转为单值 enum\n- 超长 schema 先夹紧全部 description 再塌骨架：大目录服务器（GitHub 等几十个工具的 manifest）此前 8KB 以上整体塌缩成空骨架 —— 模型「有名字没形状」，-32602 invalid argument 的主源头；现在多数巨型 schema 保住形状\n- 引擎重试门控补齐非幂等硬门：非幂等工具（MCP 未声明只读的写类、短信/支付类）失败后不再按阶梯盲重放最多 6 次 —— 超时可能已在服务器侧生效，重放等于重复创建；MCP 服务器声明 readOnlyHint 的检索工具照常可重试",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.109"
+    "markdown": "- 新增 `:core:mcode-kernel`（Mcode 推理内核，RK-Spec 1.2.1）：纯 Kotlin JVM 契约库 —— 内核协议 v2（流式 Action 事件 / 取消 N-09 / AskUser 澄清 / 三级终态以验证器为准）、SGC-Loop 七阶段（循环顶 RefreshAssembly、StateBelief/GoalDelta 接地、PlanDeltaValidator L1/L2/L3 + 四级降级、Align hint-only、ConsentLedger 唯一账本、RunBudget 四类计数）\n- 闭环契约夹具 Kotlin 移植：`mcode_contracts` 的 Q-01（StreamAccumulator：index 主键 / id 迟到回填 / 终止信号不硬编码 / thinking signature 原样）、Q-02（五类畸形 PlanDelta 100% 不派发）、Q-07（ResumeBundle + 重放六不变量 + receipt_id 幂等）、INV-01 / INV-05 / C1 静态复核\n- Spec 2.2 修订落地：统一错误分类表（五套词汇 → CauseCode）、六层命名验证器（L0–L5）、CapabilitySnapshot 乐观并发（CAPABILITY_LOST）、TaskJournal 增执行器版本指纹（stale_checkpoint）、双 APK 信任（同签名 signature permission 主路径 + N/N-1 配对矩阵）、ToolAggregator 规划器补缺（命名空间 / definition_hash pin / 冲突检测 / requiredCapabilities 装配）\n- CI：`ci.yml` app-compile 加入 `:core:mcode-kernel:test` 与对账清单；static-analysis 增加 kotlinc 镜像编译步骤\n\n---\n\n- 修复 `ToolSystemV4CatalogTest > ref and defs are inlined with cycle cut` 的 CI 红灯：断言正则 `Regex(\"\"\"\"v\":\"\"\"\")` 的四引号 raw string 实际模式是 `\"v\":`（多吞一个尾引号），对 `\"v\":{` 永远计 0 —— sanitizer 输出本身正确（双引用各自展开 + 环切断），改用显式转义 `Regex(\"\\\"v\\\":\")`\n- 同款潜在坑一并消除：`RegexToolTest` 的 `\"user\":` 计数正则（因 user 值恒为字符串而碰巧通过）\n- AGENTS.md Kotlin 陷阱清单追加第 6 条「四引号 raw string 吞引号」",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.110"
   },
   "history": [
+    {
+      "versionName": "1.5.110",
+      "versionCode": 290,
+      "tag": "v1.5.110",
+      "date": "2026-12-05",
+      "title": "v1.5.110 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "mcode kernel p0",
+          "notes": [
+            "新增 `:core:mcode-kernel`（Mcode 推理内核，RK-Spec 1.2.1）：纯 Kotlin JVM 契约库 —— 内核协议 v2（流式 Action 事件 / 取消 N-09 / AskUser 澄清 / 三级终态以验证器为准）、SGC-Loop 七阶段（循环顶 RefreshAssembly、StateBelief/GoalDelta 接地、PlanDeltaValidator L1/L2/L3 + 四级降级、Align hint-only、ConsentLedger 唯一账本、RunBudget 四类计数）",
+            "闭环契约夹具 Kotlin 移植：`mcode_contracts` 的 Q-01（StreamAccumulator：index 主键 / id 迟到回填 / 终止信号不硬编码 / thinking signature 原样）、Q-02（五类畸形 PlanDelta 100% 不派发）、Q-07（ResumeBundle + 重放六不变量 + receipt_id 幂等）、INV-01 / INV-05 / C1 静态复核",
+            "Spec 2.2 修订落地：统一错误分类表（五套词汇 → CauseCode）、六层命名验证器（L0–L5）、CapabilitySnapshot 乐观并发（CAPABILITY_LOST）、TaskJournal 增执行器版本指纹（stale_checkpoint）、双 APK 信任（同签名 signature permission 主路径 + N/N-1 配对矩阵）、ToolAggregator 规划器补缺（命名空间 / definition_hash pin / 冲突检测 / requiredCapabilities 装配）",
+            "CI：`ci.yml` app-compile 加入 `:core:mcode-kernel:test` 与对账清单；static-analysis 增加 kotlinc 镜像编译步骤"
+          ]
+        },
+        {
+          "title": "test raw string regex",
+          "notes": [
+            "修复 `ToolSystemV4CatalogTest > ref and defs are inlined with cycle cut` 的 CI 红灯：断言正则 `Regex(\"\"\"\"v\":\"\"\"\")` 的四引号 raw string 实际模式是 `\"v\":`（多吞一个尾引号），对 `\"v\":{` 永远计 0 —— sanitizer 输出本身正确（双引用各自展开 + 环切断），改用显式转义 `Regex(\"\\\"v\\\":\")`",
+            "同款潜在坑一并消除：`RegexToolTest` 的 `\"user\":` 计数正则（因 user 值恒为字符串而碰巧通过）",
+            "AGENTS.md Kotlin 陷阱清单追加第 6 条「四引号 raw string 吞引号」"
+          ]
+        }
+      ],
+      "markdown": "- 新增 `:core:mcode-kernel`（Mcode 推理内核，RK-Spec 1.2.1）：纯 Kotlin JVM 契约库 —— 内核协议 v2（流式 Action 事件 / 取消 N-09 / AskUser 澄清 / 三级终态以验证器为准）、SGC-Loop 七阶段（循环顶 RefreshAssembly、StateBelief/GoalDelta 接地、PlanDeltaValidator L1/L2/L3 + 四级降级、Align hint-only、ConsentLedger 唯一账本、RunBudget 四类计数）\n- 闭环契约夹具 Kotlin 移植：`mcode_contracts` 的 Q-01（StreamAccumulator：index 主键 / id 迟到回填 / 终止信号不硬编码 / thinking signature 原样）、Q-02（五类畸形 PlanDelta 100% 不派发）、Q-07（ResumeBundle + 重放六不变量 + receipt_id 幂等）、INV-01 / INV-05 / C1 静态复核\n- Spec 2.2 修订落地：统一错误分类表（五套词汇 → CauseCode）、六层命名验证器（L0–L5）、CapabilitySnapshot 乐观并发（CAPABILITY_LOST）、TaskJournal 增执行器版本指纹（stale_checkpoint）、双 APK 信任（同签名 signature permission 主路径 + N/N-1 配对矩阵）、ToolAggregator 规划器补缺（命名空间 / definition_hash pin / 冲突检测 / requiredCapabilities 装配）\n- CI：`ci.yml` app-compile 加入 `:core:mcode-kernel:test` 与对账清单；static-analysis 增加 kotlinc 镜像编译步骤\n\n---\n\n- 修复 `ToolSystemV4CatalogTest > ref and defs are inlined with cycle cut` 的 CI 红灯：断言正则 `Regex(\"\"\"\"v\":\"\"\"\")` 的四引号 raw string 实际模式是 `\"v\":`（多吞一个尾引号），对 `\"v\":{` 永远计 0 —— sanitizer 输出本身正确（双引用各自展开 + 环切断），改用显式转义 `Regex(\"\\\"v\\\":\")`\n- 同款潜在坑一并消除：`RegexToolTest` 的 `\"user\":` 计数正则（因 user 值恒为字符串而碰巧通过）\n- AGENTS.md Kotlin 陷阱清单追加第 6 条「四引号 raw string 吞引号」",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.110"
+    },
     {
       "versionName": "1.5.109",
       "versionCode": 289,
@@ -1320,29 +1359,6 @@
       ],
       "markdown": "- Coding 模式选择器重构为级联菜单：Build 点击展开三档自主级别二级菜单（交互式 / 半自主 / 完全自主），Plan 直接选中，Goal 进入目标流；Build 与 Goal 各自记住上次选择，Build 默认交互式\n- 完全自主新增「开始前集中澄清」开关（默认关）：开启后任务前一次性问完、执行中零提问；关闭后全程零提问并记录假设与风险，高风险操作停止并报告阻塞\n- 二级菜单自适应布局：宽屏在一级菜单项右侧并排飞出，空间不足时在 Build 项下方就地展开；一级菜单始终保持可见，点菜单外/返回键先收二级再关一级\n- Goal 模式升级目标驱动状态机：GoalSpec 新增约束 / 非目标 / 成功指标 / 已知风险 / 自主级别快照字段，状态卡显示阶段（前置澄清 → 规格就绪 → 执行 → 验收 → 达成 / 阻塞）、逐条验收标准清单与下一步提示\n- 验收器升级逐条判定协议：完成条件按行拆分逐条给出通过与否，状态卡逐条展示并统计完成度，续跑注入附逐条差距\n- Plan 确认卡升级三规格区块（计划目标 / 规划依据 / 执行步骤）：「开始执行方案」一键切到 Build 执行，右侧 Goal 图标带此计划切换到目标模式\n\n---\n\n- 修复：增量更新补丁体积超上限（32MB）时自动改走全量包，大补丁在中低端机上「点一下更新整个 App 闪退」的问题消除\n- 优化：进 Coding 屏不再同步解析全部用量账本——构造零 IO + 90 天/5 万行滚动保留，重度用户的进屏卡顿随使用劣化问题消除\n- 优化：上下文归档新增 4MB 字节上限且序列化移出锁外，长会话反复压缩不再出现数十 MB 级写盘尖刺，ContextSearch/ContextFetch 检索不再被阻塞\n- 修复：Agent 拍照的缓存临时副本用完即毁（含取消/失败/历史残留回收），磁盘占用不再随拍照次数单调增长\n- 修复：技能启停 sidecar 与安装清单改原子写——进程被杀后被禁用技能不再静默重新启用、已装技能不再从注册表消失\n\n---\n\n- 玻璃实验室成品化 Gate-0：材质配方升级为单一数据源（GlassRecipe 配方书），实验室调参与正式组件同源同值，改参数不再两处手写\n- 深色 Dock 栏重做（v2）：发布按钮完整凸出栏顶、8 个导航项全部可点、选中药丸跨页不再飞出；新增 Dock 专用玻璃配方，可四档对照\n- 新增「双态并排台」：夜间 / 白天同一配方同屏并排 + 同步滚动，差异一眼可辨；会话皮肤预设走生产同一条渲染路径\n- 实验室调参台：模糊 / 染色 / 折射 / 阴影等十个维度滑杆实时预览，一键导出 Kotlin / JSON 配方（可无损回读）\n- 验收清单改运行时探针：采样活度 ΔE、文字对比度、帧时间 P95、降级档真实命中、容器完整性像素扫描、8 项遍历可达 —— 未运行的项如实显示 NOT RUN\n- 回归基建：配方数值金样（四档 × API 28/31/33）+ 独立 Gate-0 CI 门禁（约 2 分钟纯 JVM 套件，46 用例）\n\n---\n\n- 终端权限通道判定提速：Root/Shizuku 通道判定复用 30 秒 TTL 缓存，不再每条命令都 fork 一次探测子进程（此前每条约 3 秒等待），判定语义不变（ROOT > SHIZUKU > 普通外壳）\n- 会话历史并发安全：引擎历史改用写时复制列表 + 复合替换加锁，长对话运行中切换/恢复会话不再出现偶发崩溃（ConcurrentModificationException）与「清了一半」的撕裂读\n- 终端会话装配竞态修复：会话创建瞬间打开终端面板不再永久显示「已关闭」——状态流先于会话装配登记，订阅兜底流升级为权威流，STARTING→READY 状态迁移不再丢失；状态迁移被丢弃时留警告日志供排查\n\n---\n\n- 插件权限分权修正：`browser:sensitive` 声明现在仅授予浏览器敏感四件套（执行 JS / 读 Cookie / 上传文件 / 清数据），普通浏览器能力须另行声明 `browser`——对齐 fail-closed 分权口径，声明 sensitive 不再隐式扩权普通族\n- 插件宿主单元测试纳入 CI 门禁：宏执行引擎、清单权限三态（legacy / 显式空 / 族 token 分权）等核心契约回归锁死\n- CI wrapper 校验收编为统一复合动作（ci / apk / release / media-results 四条流水线单一事实源，漂移即红），签名密钥泄露与轮换声明文档补齐\n\n---\n\n- 多工具并行不再卡顿：工具输出分片改为随 25ms 渲染节拍批量上屏（原逐片全量复制消息列表），时间轴条目定位改哈希索引（O(1) 替代全轴扫描），并行工具批事件队列加背压上限——大输出/多工具场景的内存峰值与主线程压力同时收敛\n- 点发送不再冻结：发送路径上的上下文组装（用户画像 / 功能聚合 / 经验召回 / AUTO 预检 / 工作区探测与项目规则同步磁盘 IO）整体移出 UI 线程，后台完成后才进引擎循环；点击到出字之间界面不再掉帧\n- 长对话不再闪退：界面消息列表与时间轴胶囊设滑动硬上限（早期自动折叠为摘要条，完整历史仍在会话快照与检查点）；编辑 diff 内存驻留上限 16KB（行数徽标不受影响）；引擎压缩完成后界面立即跟进收敛，不再单向增长",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.61"
-    },
-    {
-      "versionName": "1.5.60",
-      "versionCode": 240,
-      "tag": "v1.5.60",
-      "date": "2026-11-14",
-      "title": "v1.5.60 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "mcp naming t1 finish",
-          "notes": [
-            "修复 MCP 命名契约残余失配：权限常规能力前缀表补 `Mcp`（v5 工具 id `Mcp{Server}{Tool}` 在 ACCEPT_EDITS 下曾被误判非常规能力），权限规则示例口径对齐 `McpGithub*` 通配",
-            "MCP 服务器使用指引（initialize.instructions）注入链经兄弟库（apex-kit-standard）过滤语义实证确认接通",
-            "工具计数口径对齐实测：静态注册 238（工具全景表分项相加实数）/ CORE 常驻 77；README 版本口径更新至 v1.5.59",
-            "技能系统口径修正：四型（Composite / Prompt / Script / Connector）、随包内置 3 个技能",
-            "扩展生态矩阵如实升级：DSH 工具面 SUPPORTED（快照转一等工具已接线，真机 P0 待验证如实标注）；Claude hooks / .mcp.json 装后自动挂接 SUPPORTED；MCP resources 注释改如实（客户端未实现该协议方法）"
-          ]
-        }
-      ],
-      "markdown": "- 修复 MCP 命名契约残余失配：权限常规能力前缀表补 `Mcp`（v5 工具 id `Mcp{Server}{Tool}` 在 ACCEPT_EDITS 下曾被误判非常规能力），权限规则示例口径对齐 `McpGithub*` 通配\n- MCP 服务器使用指引（initialize.instructions）注入链经兄弟库（apex-kit-standard）过滤语义实证确认接通\n- 工具计数口径对齐实测：静态注册 238（工具全景表分项相加实数）/ CORE 常驻 77；README 版本口径更新至 v1.5.59\n- 技能系统口径修正：四型（Composite / Prompt / Script / Connector）、随包内置 3 个技能\n- 扩展生态矩阵如实升级：DSH 工具面 SUPPORTED（快照转一等工具已接线，真机 P0 待验证如实标注）；Claude hooks / .mcp.json 装后自动挂接 SUPPORTED；MCP resources 注释改如实（客户端未实现该协议方法）",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.60"
     }
   ]
 }
