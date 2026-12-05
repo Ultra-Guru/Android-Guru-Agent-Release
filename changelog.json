@@ -1,30 +1,53 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-05T14:22:47Z",
+  "generatedAt": "2026-12-05T17:44:53Z",
   "latest": {
-    "versionName": "1.5.112",
-    "versionCode": 292,
-    "tag": "v1.5.112",
+    "versionName": "1.5.113",
+    "versionCode": 293,
+    "tag": "v1.5.113",
     "date": "2026-12-05",
-    "title": "v1.5.112 更新内容",
+    "title": "v1.5.113 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "mcode kernel host ports",
+        "title": "mcode kernel runner and gates",
         "notes": [
-          "Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）",
-          "`EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）",
-          "`KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序",
-          "`ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）",
-          "不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）"
+          "Mcode 内核运行器接线（Spec 2.2 修订 §6.3）：`AgentConfig.kernelLoopEnabled`（默认关，K8 迁移开关）开启时 `ApexAgentEngine.execute` 分流到 `SgcKernel` —— `EngineKernelHost.newRun()` 装配端口、事件经 `KernelEventMapper` 回到既有 `AgentEvent` 流，UI / ViewModel / 记忆零改动；关闭时旧 ReAct 循环字节不变",
+          "三个桥：澄清（内核 `ClarificationRequested` → 复用 `awaitUserInput` 的 #340 注册先行 / 5 分钟超时 / abort 收口，超时与取消回填 `skipped` —— 沉默绝不等于默许）；取消（`abort()` → `KernelControl.cancel`，N-09 至多再跑 1 个原子动作，未派发零副作用）；历史（内核转写追加 `conversationHistory`、先前历史以有界前情进 systemContext，记忆沉淀与压缩照常工作）",
+          "§4.4 两门合一（引擎侧）：`UnifiedConsentLedger` —— `CommandPermissionGate`（自由文本命令）与 `DeviceIntentGate`（DCP 结构化意图）的用户答复落同一本会话账本；放行查询按 issuer 隔离，`allow_once` 永不产生会话放行，deny 也入账；放行判定仍走各门自身逻辑（零回归）",
+          "DCP 结果码进统一错误表（B2 / §4.4 落地映射）：`DcpResultCodes` 从工具 JSON 输出提取 `\"error\":\"<CODE>\"`（只认 `ErrorTaxonomy.DCP` 登记码）；`ReasonCodeBridge.toCause/toReasonCode(dcpCode)`；`FailureClassifier` 增 2b 步（同意 / 陈旧 token / 渠道拒绝绝不进重试阶梯）；`EngineToolDispatcher` 把 DCP JSON 失败如实落败（旧判定会误判成功）",
+          "`RecoveryPlanner.buildUnifiedFailureNote`（B2 收口）：引擎重试耗尽处注入处置提示 —— 结构化码 → DCP 码 → 启发式同一优先级，经 `ReasonCodeBridge.toLegacy` 写明 FailureClass 与处置路线；A68.2「重试耗尽 → 恢复提示」此前从未接线，legacy 签名原样保留"
         ]
       }
     ],
-    "markdown": "- Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）\n- `EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）\n- `KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序\n- `ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）\n- 不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.112"
+    "markdown": "- Mcode 内核运行器接线（Spec 2.2 修订 §6.3）：`AgentConfig.kernelLoopEnabled`（默认关，K8 迁移开关）开启时 `ApexAgentEngine.execute` 分流到 `SgcKernel` —— `EngineKernelHost.newRun()` 装配端口、事件经 `KernelEventMapper` 回到既有 `AgentEvent` 流，UI / ViewModel / 记忆零改动；关闭时旧 ReAct 循环字节不变\n- 三个桥：澄清（内核 `ClarificationRequested` → 复用 `awaitUserInput` 的 #340 注册先行 / 5 分钟超时 / abort 收口，超时与取消回填 `skipped` —— 沉默绝不等于默许）；取消（`abort()` → `KernelControl.cancel`，N-09 至多再跑 1 个原子动作，未派发零副作用）；历史（内核转写追加 `conversationHistory`、先前历史以有界前情进 systemContext，记忆沉淀与压缩照常工作）\n- §4.4 两门合一（引擎侧）：`UnifiedConsentLedger` —— `CommandPermissionGate`（自由文本命令）与 `DeviceIntentGate`（DCP 结构化意图）的用户答复落同一本会话账本；放行查询按 issuer 隔离，`allow_once` 永不产生会话放行，deny 也入账；放行判定仍走各门自身逻辑（零回归）\n- DCP 结果码进统一错误表（B2 / §4.4 落地映射）：`DcpResultCodes` 从工具 JSON 输出提取 `\"error\":\"<CODE>\"`（只认 `ErrorTaxonomy.DCP` 登记码）；`ReasonCodeBridge.toCause/toReasonCode(dcpCode)`；`FailureClassifier` 增 2b 步（同意 / 陈旧 token / 渠道拒绝绝不进重试阶梯）；`EngineToolDispatcher` 把 DCP JSON 失败如实落败（旧判定会误判成功）\n- `RecoveryPlanner.buildUnifiedFailureNote`（B2 收口）：引擎重试耗尽处注入处置提示 —— 结构化码 → DCP 码 → 启发式同一优先级，经 `ReasonCodeBridge.toLegacy` 写明 FailureClass 与处置路线；A68.2「重试耗尽 → 恢复提示」此前从未接线，legacy 签名原样保留",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.113"
   },
   "history": [
+    {
+      "versionName": "1.5.113",
+      "versionCode": 293,
+      "tag": "v1.5.113",
+      "date": "2026-12-05",
+      "title": "v1.5.113 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "mcode kernel runner and gates",
+          "notes": [
+            "Mcode 内核运行器接线（Spec 2.2 修订 §6.3）：`AgentConfig.kernelLoopEnabled`（默认关，K8 迁移开关）开启时 `ApexAgentEngine.execute` 分流到 `SgcKernel` —— `EngineKernelHost.newRun()` 装配端口、事件经 `KernelEventMapper` 回到既有 `AgentEvent` 流，UI / ViewModel / 记忆零改动；关闭时旧 ReAct 循环字节不变",
+            "三个桥：澄清（内核 `ClarificationRequested` → 复用 `awaitUserInput` 的 #340 注册先行 / 5 分钟超时 / abort 收口，超时与取消回填 `skipped` —— 沉默绝不等于默许）；取消（`abort()` → `KernelControl.cancel`，N-09 至多再跑 1 个原子动作，未派发零副作用）；历史（内核转写追加 `conversationHistory`、先前历史以有界前情进 systemContext，记忆沉淀与压缩照常工作）",
+            "§4.4 两门合一（引擎侧）：`UnifiedConsentLedger` —— `CommandPermissionGate`（自由文本命令）与 `DeviceIntentGate`（DCP 结构化意图）的用户答复落同一本会话账本；放行查询按 issuer 隔离，`allow_once` 永不产生会话放行，deny 也入账；放行判定仍走各门自身逻辑（零回归）",
+            "DCP 结果码进统一错误表（B2 / §4.4 落地映射）：`DcpResultCodes` 从工具 JSON 输出提取 `\"error\":\"<CODE>\"`（只认 `ErrorTaxonomy.DCP` 登记码）；`ReasonCodeBridge.toCause/toReasonCode(dcpCode)`；`FailureClassifier` 增 2b 步（同意 / 陈旧 token / 渠道拒绝绝不进重试阶梯）；`EngineToolDispatcher` 把 DCP JSON 失败如实落败（旧判定会误判成功）",
+            "`RecoveryPlanner.buildUnifiedFailureNote`（B2 收口）：引擎重试耗尽处注入处置提示 —— 结构化码 → DCP 码 → 启发式同一优先级，经 `ReasonCodeBridge.toLegacy` 写明 FailureClass 与处置路线；A68.2「重试耗尽 → 恢复提示」此前从未接线，legacy 签名原样保留"
+          ]
+        }
+      ],
+      "markdown": "- Mcode 内核运行器接线（Spec 2.2 修订 §6.3）：`AgentConfig.kernelLoopEnabled`（默认关，K8 迁移开关）开启时 `ApexAgentEngine.execute` 分流到 `SgcKernel` —— `EngineKernelHost.newRun()` 装配端口、事件经 `KernelEventMapper` 回到既有 `AgentEvent` 流，UI / ViewModel / 记忆零改动；关闭时旧 ReAct 循环字节不变\n- 三个桥：澄清（内核 `ClarificationRequested` → 复用 `awaitUserInput` 的 #340 注册先行 / 5 分钟超时 / abort 收口，超时与取消回填 `skipped` —— 沉默绝不等于默许）；取消（`abort()` → `KernelControl.cancel`，N-09 至多再跑 1 个原子动作，未派发零副作用）；历史（内核转写追加 `conversationHistory`、先前历史以有界前情进 systemContext，记忆沉淀与压缩照常工作）\n- §4.4 两门合一（引擎侧）：`UnifiedConsentLedger` —— `CommandPermissionGate`（自由文本命令）与 `DeviceIntentGate`（DCP 结构化意图）的用户答复落同一本会话账本；放行查询按 issuer 隔离，`allow_once` 永不产生会话放行，deny 也入账；放行判定仍走各门自身逻辑（零回归）\n- DCP 结果码进统一错误表（B2 / §4.4 落地映射）：`DcpResultCodes` 从工具 JSON 输出提取 `\"error\":\"<CODE>\"`（只认 `ErrorTaxonomy.DCP` 登记码）；`ReasonCodeBridge.toCause/toReasonCode(dcpCode)`；`FailureClassifier` 增 2b 步（同意 / 陈旧 token / 渠道拒绝绝不进重试阶梯）；`EngineToolDispatcher` 把 DCP JSON 失败如实落败（旧判定会误判成功）\n- `RecoveryPlanner.buildUnifiedFailureNote`（B2 收口）：引擎重试耗尽处注入处置提示 —— 结构化码 → DCP 码 → 启发式同一优先级，经 `ReasonCodeBridge.toLegacy` 写明 FailureClass 与处置路线；A68.2「重试耗尽 → 恢复提示」此前从未接线，legacy 签名原样保留",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.113"
+    },
     {
       "versionName": "1.5.112",
       "versionCode": 292,
@@ -1291,26 +1314,6 @@
       ],
       "markdown": "- 设置中心安全热修：配置文件损坏时不再把用户配置静默覆盖为默认值——原始数据自动保留并可诊断，相关区域暂停写入且界面顶部持续提示；API Key 迁移完成后旧明文键自动清除（含历史已迁移设备），服务商弹窗的 Key 输入统一密码遮挡，不再有明文露出口\n- 导航兜底：升级/分类调整后不再因一个失效页面清空全部已打开标签——未知页面只丢弃自身并显示迁移提示\n- 并发正确性：设置更新改为字段级变换，快速连续点击与后台助手工具同时修改不再互相覆盖；模型档案复制/新建 ID 改用随机唯一值，副本名随界面语言显示\n- 输入体验：数字输入改为失焦/确认键提交并给出空值/非数字/超范围错误提示；大文本（全局规则、提示词前缀、子代理指令）改为防抖写入，不再每个按键落一次盘；提示词预设改为派生状态，覆盖自定义内容前先确认\n- 反馈闭环：钩子启停失败、本地搜索服务派发失败、清除结果等此前静默的操作现在都有可见提示；「一键推荐限速组合」先列出将改动的字段与生效时机，应用后可撤销\n- 状态保持：选中档案、弹窗开关、分区折叠态在旋转/进程重建后保留；背景选图完成后分区自动展开；关闭全部标签页后停留在设置首页，不再重复弹出抽屉",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.64"
-    },
-    {
-      "versionName": "1.5.63",
-      "versionCode": 243,
-      "tag": "v1.5.63",
-      "date": "2026-11-14",
-      "title": "v1.5.63 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "audit dead mirror cleanup",
-          "notes": [
-            "全面审计清理：移除输出风格 / 展示档在界面状态里的两个「历史镜像」死字段（只写不读，渲染取值自部件皮肤 v1.2 起全部改读会话皮肤快照）及配套恢复逻辑——行为零变化，状态面更小",
-            "修复设置页「待生效」横幅在仅切换输出风格 / 展示档时误显示「0 项待生效」的问题（现在至少计 1 项）"
-          ]
-        }
-      ],
-      "markdown": "- 全面审计清理：移除输出风格 / 展示档在界面状态里的两个「历史镜像」死字段（只写不读，渲染取值自部件皮肤 v1.2 起全部改读会话皮肤快照）及配套恢复逻辑——行为零变化，状态面更小\n- 修复设置页「待生效」横幅在仅切换输出风格 / 展示档时误显示「0 项待生效」的问题（现在至少计 1 项）",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.63"
     }
   ]
 }
