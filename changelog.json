@@ -1,37 +1,53 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-05T13:35:06Z",
+  "generatedAt": "2026-12-05T14:22:47Z",
   "latest": {
-    "versionName": "1.5.111",
-    "versionCode": 291,
-    "tag": "v1.5.111",
+    "versionName": "1.5.112",
+    "versionCode": 292,
+    "tag": "v1.5.112",
     "date": "2026-12-05",
-    "title": "v1.5.111 更新内容",
+    "title": "v1.5.112 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "mcode kernel bridge",
+        "title": "mcode kernel host ports",
         "notes": [
-          "engine → kernel 第一条桥接（R8）：`:core:agent-engine` 新增 `engine/kernel/KernelEventMapper`（内核事件 → 既有 `AgentEvent`，callId = receipt_id，回执按 receipt_id 回填工具名）、`KernelEventBridge.toExecutionPlan`、`ReasonCodeBridge`（`ToolErrorCode` / `FailureClass` ↔ `CauseCode`、`RecoveryRoute` → `RecoveryAction`、`ReasonCode` → `UnifiedError`，A3-2 映射不削表）",
-          "不改主循环、不改契约字段；usage 缺失不编造 TokenUpdated；文案不含档位名",
-          "CI static-analysis：`:core:mcode-kernel` 镜像编译提前到 `:core:agent-engine` 之前并加入其 classpath"
-        ]
-      },
-      {
-        "title": "mcode unified retry classification",
-        "notes": [
-          "FailureClassifier 结构化错误码优先（Spec 2.2 B2：失败分解唯一输入 = 统一错误表）：`ToolResult.render` 的 `Error: <slug>:` 前缀命中已知 ToolErrorCode 即经 ErrorTaxonomy 归并到 CauseCode 后确定性分类；启发式词表降为兜底 —— 工具说 `not found` 是确定性失败，自由文本里的 \"host not found\" 仍可能是瞬时 DNS",
-          "`timeout` slug 直接给 TIMEOUT 类（保留重试阶梯 extraTimeoutRetries 语义）；`cancelled` → FATAL（取消绝不重放）；`sandbox_violation` → PERMISSION（比旧的 FATAL 兜底更准确）",
-          "`ReasonCodeBridge.toFailureClass` 按重试语义重排：PERCEPTION / BUDGET 归 FATAL（重新接地与预算耗尽都不是重放同一调用能解决的）",
-          "新增 `FailureClassifierStructuredCodeTest`（6 项）：slug 提取、结构化优先于启发式、timeout flag 仍最高、未知前缀落回启发式、限流守卫不受影响、ToolErrorCode 全量巡检（除 TIMEOUT 外无任何结构化码触发盲重试）"
+          "Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）",
+          "`EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）",
+          "`KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序",
+          "`ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）",
+          "不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）"
         ]
       }
     ],
-    "markdown": "- engine → kernel 第一条桥接（R8）：`:core:agent-engine` 新增 `engine/kernel/KernelEventMapper`（内核事件 → 既有 `AgentEvent`，callId = receipt_id，回执按 receipt_id 回填工具名）、`KernelEventBridge.toExecutionPlan`、`ReasonCodeBridge`（`ToolErrorCode` / `FailureClass` ↔ `CauseCode`、`RecoveryRoute` → `RecoveryAction`、`ReasonCode` → `UnifiedError`，A3-2 映射不削表）\n- 不改主循环、不改契约字段；usage 缺失不编造 TokenUpdated；文案不含档位名\n- CI static-analysis：`:core:mcode-kernel` 镜像编译提前到 `:core:agent-engine` 之前并加入其 classpath\n\n---\n\n- FailureClassifier 结构化错误码优先（Spec 2.2 B2：失败分解唯一输入 = 统一错误表）：`ToolResult.render` 的 `Error: <slug>:` 前缀命中已知 ToolErrorCode 即经 ErrorTaxonomy 归并到 CauseCode 后确定性分类；启发式词表降为兜底 —— 工具说 `not found` 是确定性失败，自由文本里的 \"host not found\" 仍可能是瞬时 DNS\n- `timeout` slug 直接给 TIMEOUT 类（保留重试阶梯 extraTimeoutRetries 语义）；`cancelled` → FATAL（取消绝不重放）；`sandbox_violation` → PERMISSION（比旧的 FATAL 兜底更准确）\n- `ReasonCodeBridge.toFailureClass` 按重试语义重排：PERCEPTION / BUDGET 归 FATAL（重新接地与预算耗尽都不是重放同一调用能解决的）\n- 新增 `FailureClassifierStructuredCodeTest`（6 项）：slug 提取、结构化优先于启发式、timeout flag 仍最高、未知前缀落回启发式、限流守卫不受影响、ToolErrorCode 全量巡检（除 TIMEOUT 外无任何结构化码触发盲重试）",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.111"
+    "markdown": "- Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）\n- `EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）\n- `KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序\n- `ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）\n- 不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.112"
   },
   "history": [
+    {
+      "versionName": "1.5.112",
+      "versionCode": 292,
+      "tag": "v1.5.112",
+      "date": "2026-12-05",
+      "title": "v1.5.112 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "mcode kernel host ports",
+          "notes": [
+            "Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）",
+            "`EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）",
+            "`KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序",
+            "`ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）",
+            "不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）"
+          ]
+        }
+      ],
+      "markdown": "- Mcode 内核宿主端口落地（Spec 2.2 修订 §6 清单第 1 条）：`SgcKernel` 现在可以用既有引擎的 `ModelRuntime` / `ToolRegistry` / `ToolExecutor` 跑起来。`:core:agent-engine` 新增 `EngineKernelHost`（每 run 端口束工厂 + `KernelSettings` / `ExecutorIdentity` 装配）与四个端口实现——`EngineModelGateway`（引用布局 → 模型消息，`plan_delta` schema 作为唯一行动通道下发，`LlmStreamChunk` 重编码为 OpenAI 形态 chunk，不伪造缺失字段）、`EngineToolDispatcher`（执行端最后两道门：装配成员 + 快照版本 B1；成败规则与既有工具执行同一；全量输出进 blob，回执只带摘录）、`EngineAssemblyRefresher`（引擎工具计划 → `ToolDescriptor` → 聚合器 ≤ 20 裁决，稳定 assembly_id，plan_epoch 由内核所有不自增）、`EngineGroundingPort`（环境探针 → 接地快照，无遥测时明示而非编造）\n- `EngineGoalVerifierPort` 把既有 LLM 验收器接成内核第三级终态：开放式任务零断言，完成与否由验收器裁决（无可验收工作 → 未完成；验收器异常 → 无法判定，不伪造通过）\n- `KernelRunScope`：每 run 的宿主侧共享作用域——装配 / 接地摘要 / 回执转写由各端口在内核顺序调用时同步登记，网关据此解析 `assembly_ref` / `ground_snapshot_ref` / `data_envelopes`，不依赖事件流收集时序\n- `ReasonCodeBridge.toReasonCode`：`ToolErrorCode` → 执行器 6 个原子 `ReasonCode` 的唯一口径（参数类 → SCHEMA_INVALID、权限 / 沙箱 → CONSENT_REQUIRED、超时 → TIMEOUT、其余 → PRECONDITION_FAILED；`error_kind` 保留枚举名）\n- 不改主循环、不改 `AgentConfig`；是否启用内核仍由特性开关 / 运行器决定。测试 41 项含**真实 `SgcKernel` 金色路径**（假 LLM `plan_delta` 调用 → 派发 → GoalVerifier → SUCCESS）",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.112"
+    },
     {
       "versionName": "1.5.111",
       "versionCode": 291,
@@ -1295,31 +1311,6 @@
       ],
       "markdown": "- 全面审计清理：移除输出风格 / 展示档在界面状态里的两个「历史镜像」死字段（只写不读，渲染取值自部件皮肤 v1.2 起全部改读会话皮肤快照）及配套恢复逻辑——行为零变化，状态面更小\n- 修复设置页「待生效」横幅在仅切换输出风格 / 展示档时误显示「0 项待生效」的问题（现在至少计 1 项）",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.63"
-    },
-    {
-      "versionName": "1.5.62",
-      "versionCode": 242,
-      "tag": "v1.5.62",
-      "date": "2026-11-14",
-      "title": "v1.5.62 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "perf render pipeline comprehensive fix",
-          "notes": [
-            "流式渲染性能综合修复（perfetto + gfxinfo 实测驱动）：旧版 jank 33.15%、高输入延迟 58692 次、GPU scratch 169MB/320 面、单帧最长 271ms——本批系统性消除三大根因",
-            "玻璃层免冗余重录：backdrop 引擎层重录制改为输入快照差分（位置/尺寸/效果/源实例未变即复用已录 display list），流式期间全部玻璃卡不再逐帧整层重录（Record View#draw 尖峰与 flush layers 排队的主源）",
-            "Ambient 档玻璃剥离 blur/lens：程序化静态纹理源不再进 GPU 高斯模糊链（对静态软渐变模糊输出≈输入），直接绘制霜面材质——时间轴卡片群 GPU 负载大幅下降，真实采样源（输入栏/抽屉）blur/lens 语义不变",
-            "抽屉关闭期间停用真实采样：关闭态 17 个导航项的 blur 采样层全部免掉（924x196 层 x10/帧的实测来源），开启动画起始帧恢复玻璃，观感零变化",
-            "流式贴底滚动帧对齐：贴尾滚动统一对齐到下一帧起点执行——消除 draw 派发中段的 measureAndLayout 追赶（实测尖峰 106ms），连拍自动合拍",
-            "动画读取移出组合层：生成卡呼吸圆点/骨架条、流式代码窗光标、Rikka 思考卡/工具块标题脉冲、流式呼吸圆点全部改为 graphicsLayer 层读取——呼吸动画期间零重组零重测（旧版整卡玻璃栈 60fps 重组）",
-            "Markdown 行内样式记忆化：段落 AnnotatedString 按内容+主题色缓存，未变段落流式期间零重建"
-          ]
-        }
-      ],
-      "markdown": "- 流式渲染性能综合修复（perfetto + gfxinfo 实测驱动）：旧版 jank 33.15%、高输入延迟 58692 次、GPU scratch 169MB/320 面、单帧最长 271ms——本批系统性消除三大根因\n- 玻璃层免冗余重录：backdrop 引擎层重录制改为输入快照差分（位置/尺寸/效果/源实例未变即复用已录 display list），流式期间全部玻璃卡不再逐帧整层重录（Record View#draw 尖峰与 flush layers 排队的主源）\n- Ambient 档玻璃剥离 blur/lens：程序化静态纹理源不再进 GPU 高斯模糊链（对静态软渐变模糊输出≈输入），直接绘制霜面材质——时间轴卡片群 GPU 负载大幅下降，真实采样源（输入栏/抽屉）blur/lens 语义不变\n- 抽屉关闭期间停用真实采样：关闭态 17 个导航项的 blur 采样层全部免掉（924x196 层 x10/帧的实测来源），开启动画起始帧恢复玻璃，观感零变化\n- 流式贴底滚动帧对齐：贴尾滚动统一对齐到下一帧起点执行——消除 draw 派发中段的 measureAndLayout 追赶（实测尖峰 106ms），连拍自动合拍\n- 动画读取移出组合层：生成卡呼吸圆点/骨架条、流式代码窗光标、Rikka 思考卡/工具块标题脉冲、流式呼吸圆点全部改为 graphicsLayer 层读取——呼吸动画期间零重组零重测（旧版整卡玻璃栈 60fps 重组）\n- Markdown 行内样式记忆化：段落 AnnotatedString 按内容+主题色缓存，未变段落流式期间零重建",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.62"
     }
   ]
 }
