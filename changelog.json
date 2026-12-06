@@ -1,29 +1,63 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-06T08:34:54Z",
+  "generatedAt": "2026-12-06T08:52:58Z",
   "latest": {
-    "versionName": "1.5.118",
-    "versionCode": 298,
-    "tag": "v1.5.118",
+    "versionName": "1.5.22",
+    "versionCode": 299,
+    "tag": "v1.5.22",
     "date": "2026-12-06",
-    "title": "v1.5.118 更新内容",
+    "title": "v1.5.22 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "phone control",
+        "title": "m3 onboarding",
         "notes": [
-          "新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知",
-          "每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字",
-          "安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码",
-          "系统里有 Root / Shizuku 时可一键自动开启无障碍服务"
+          "新手引导重做为 Material 3 体验：启动时有品牌过渡页，页面切换带渐入滑动动效，顶部进度条与分页指示器",
+          "权限步骤改为 M3 列表行（状态标签一眼可见），工作区选择卡片与底部按钮统一 M3 样式",
+          "「关于」页新增「重新查看新手引导」；引导版本升级，升级后首次启动会再看到一次新引导（每页都可跳过）"
+        ]
+      },
+      {
+        "title": "reasoning kernel switch",
+        "notes": [
+          "设置 → Coding 工位新增「推理内核」：可选 Mcode SGC 内核（实验）。此前内核已落地但没有任何入口能启用",
+          "内核路径补上回答通道：模型的正文与思考现在实时显示在时间轴；运行结束后 Agent 会写一份最终回答（收尾报告）并记入会话历史——此前只有工具步骤和「终态判定」，没有回答"
         ]
       }
     ],
-    "markdown": "- 新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知\n- 每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字\n- 安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码\n- 系统里有 Root / Shizuku 时可一键自动开启无障碍服务",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.118"
+    "markdown": "- 新手引导重做为 Material 3 体验：启动时有品牌过渡页，页面切换带渐入滑动动效，顶部进度条与分页指示器\n- 权限步骤改为 M3 列表行（状态标签一眼可见），工作区选择卡片与底部按钮统一 M3 样式\n- 「关于」页新增「重新查看新手引导」；引导版本升级，升级后首次启动会再看到一次新引导（每页都可跳过）\n\n---\n\n- 设置 → Coding 工位新增「推理内核」：可选 Mcode SGC 内核（实验）。此前内核已落地但没有任何入口能启用\n- 内核路径补上回答通道：模型的正文与思考现在实时显示在时间轴；运行结束后 Agent 会写一份最终回答（收尾报告）并记入会话历史——此前只有工具步骤和「终态判定」，没有回答",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.22"
   },
   "history": [
+    {
+      "versionName": "1.5.22",
+      "versionCode": 299,
+      "tag": "v1.5.22",
+      "date": "2026-12-06",
+      "title": "v1.5.22 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "m3 onboarding",
+          "notes": [
+            "新手引导重做为 Material 3 体验：启动时有品牌过渡页，页面切换带渐入滑动动效，顶部进度条与分页指示器",
+            "权限步骤改为 M3 列表行（状态标签一眼可见），工作区选择卡片与底部按钮统一 M3 样式",
+            "「关于」页新增「重新查看新手引导」；引导版本升级，升级后首次启动会再看到一次新引导（每页都可跳过）"
+          ]
+        },
+        {
+          "title": "reasoning kernel switch",
+          "notes": [
+            "设置 → Coding 工位新增「推理内核」：可选 Mcode SGC 内核（实验）。此前内核已落地但没有任何入口能启用",
+            "内核路径补上回答通道：模型的正文与思考现在实时显示在时间轴；运行结束后 Agent 会写一份最终回答（收尾报告）并记入会话历史——此前只有工具步骤和「终态判定」，没有回答"
+          ]
+        }
+      ],
+      "markdown": "- 新手引导重做为 Material 3 体验：启动时有品牌过渡页，页面切换带渐入滑动动效，顶部进度条与分页指示器\n- 权限步骤改为 M3 列表行（状态标签一眼可见），工作区选择卡片与底部按钮统一 M3 样式\n- 「关于」页新增「重新查看新手引导」；引导版本升级，升级后首次启动会再看到一次新引导（每页都可跳过）\n\n---\n\n- 设置 → Coding 工位新增「推理内核」：可选 Mcode SGC 内核（实验）。此前内核已落地但没有任何入口能启用\n- 内核路径补上回答通道：模型的正文与思考现在实时显示在时间轴；运行结束后 Agent 会写一份最终回答（收尾报告）并记入会话历史——此前只有工具步骤和「终态判定」，没有回答",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.22"
+    },
     {
       "versionName": "1.5.118",
       "versionCode": 298,
@@ -1284,26 +1318,6 @@
       ],
       "markdown": "- 修复：工具输出截断预算热更新失效（#825）——toolTruncator 冻结于引擎构造期的 maxToolOutputLength，设置页 patchConfig/updateConfig 热更新后截断阈值静默失效，深潜任务回灌的输出预算与设置页显示值脱节\n- 预算变更时整体换 ToolOutputTruncator 实例（head/tail 收敛在构造期完成，不可中途改字段），updateConfig 与 patchConfig 两条配置路径均接上 syncTruncatorBudget\n\n---\n\n- 安全：删除零引用的监控级敏感权限 QUERY_ALL_PACKAGES 与 PACKAGE_USAGE_STATS（#824）——「声而不用」是侧载扫描红旗 + Play 政策硬伤；未来按需用 `<queries>` 精确声明\n- 修复：备份功能文案如实化（#852）——BackupBundle 实际只含设置键 + 可选金库信封，双语 UI 不再声称「包含聊天历史」（聊天历史走聊天页单独导出通道），消除换机场景被 UI 误导后的确定性数据丢失\n- a11y：插件卸载与队列取消两处 IconButton 触控目标 28dp → 48dp（#777，项目 UI-012 红线），图标视觉尺寸不变\n\n---\n\n- 构建：gradle-wrapper 增加 distributionSha256Sum（#788）——工具链分发包下载后先验 SHA-256，供应链投毒/损坏包直接拒绝\n- 构建：app 的 androidTest 依赖改走 version catalog 别名（#787），不再硬编码版本绕过目录\n- CI：mirror-to-gitee 触发与 2026-10-06 触发去重政策对齐（#794）——push 收敛到 main、tag 收敛到 v*，PR 分支推送不再全量镜像\n- CI：media-results 仪表化测试按被测面加 paths 过滤（#804）——文档/徽章/changelog 类 PR 不再烧 60 分钟 emulator 槽位\n- 清理：删除仓库根过期的 audit-report.md（#797）——一次性审计产物，所报红灯已不成立",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.70"
-    },
-    {
-      "versionName": "1.5.69",
-      "versionCode": 249,
-      "tag": "v1.5.69",
-      "date": "2026-11-20",
-      "title": "v1.5.69 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "issue 817 stream calltimeout",
-          "notes": [
-            "修复：流式对话被 120 秒绝对墙钟掐断（#817）——callTimeout 的真实语义是「call 创建 → 响应体关闭」的绝对墙钟（覆盖响应体读取），此前作用于共享 OkHttpClient 把 SSE 流总时长硬性钉死在 requestTimeoutMs（默认 120s），推理型模型长输出中途报废",
-            "chatStream 改走 callTimeout=0 的流式派生 client（共享连接池）；非流式 chat() 保留原 callTimeout 作为单次请求硬上限，流式活性由 readTimeout 逐包保障"
-          ]
-        }
-      ],
-      "markdown": "- 修复：流式对话被 120 秒绝对墙钟掐断（#817）——callTimeout 的真实语义是「call 创建 → 响应体关闭」的绝对墙钟（覆盖响应体读取），此前作用于共享 OkHttpClient 把 SSE 流总时长硬性钉死在 requestTimeoutMs（默认 120s），推理型模型长输出中途报废\n- chatStream 改走 callTimeout=0 的流式派生 client（共享连接池）；非流式 chat() 保留原 callTimeout 作为单次请求硬上限，流式活性由 readTimeout 逐包保障",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.69"
     }
   ]
 }
