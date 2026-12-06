@@ -1,27 +1,51 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-06T08:06:34Z",
+  "generatedAt": "2026-12-06T08:34:54Z",
   "latest": {
-    "versionName": "1.5.117",
-    "versionCode": 297,
-    "tag": "v1.5.117",
+    "versionName": "1.5.118",
+    "versionCode": 298,
+    "tag": "v1.5.118",
     "date": "2026-12-06",
-    "title": "v1.5.117 更新内容",
+    "title": "v1.5.118 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "m3 navigation drawer",
+        "title": "phone control",
         "notes": [
-          "左侧抽屉全面改用 Material 3 组件：分组分区（工作台 / 能力 / 数据 / 系统…）、标准导航项与选中态、品牌头部（版本号 + 状态标签）、可按名称快速筛选目的地",
-          "宽屏（平板 / 横屏 ≥840dp）新增 Material 3 侧边导航栏（Navigation Rail），常用入口常驻；窄屏保持原有抽屉交互"
+          "新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知",
+          "每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字",
+          "安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码",
+          "系统里有 Root / Shizuku 时可一键自动开启无障碍服务"
         ]
       }
     ],
-    "markdown": "- 左侧抽屉全面改用 Material 3 组件：分组分区（工作台 / 能力 / 数据 / 系统…）、标准导航项与选中态、品牌头部（版本号 + 状态标签）、可按名称快速筛选目的地\n- 宽屏（平板 / 横屏 ≥840dp）新增 Material 3 侧边导航栏（Navigation Rail），常用入口常驻；窄屏保持原有抽屉交互",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.117"
+    "markdown": "- 新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知\n- 每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字\n- 安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码\n- 系统里有 Root / Shizuku 时可一键自动开启无障碍服务",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.118"
   },
   "history": [
+    {
+      "versionName": "1.5.118",
+      "versionCode": 298,
+      "tag": "v1.5.118",
+      "date": "2026-12-06",
+      "title": "v1.5.118 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "phone control",
+          "notes": [
+            "新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知",
+            "每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字",
+            "安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码",
+            "系统里有 Root / Shizuku 时可一键自动开启无障碍服务"
+          ]
+        }
+      ],
+      "markdown": "- 新能力「手机操控」：设置 → Coding 工位 → 手机操控 打开后，Agent 可以打开应用、读取屏幕（带编号的元素清单）、点击 / 滑动 / 输入、按系统键、等待界面、切换系统开关、读取通知\n- 每个动作的返回自带执行后的屏幕观察，多步任务可用一条批量脚本完成；支持自动翻页查找目标文字\n- 安全默认：支付 / 金融与系统设置类应用只观察不操作，密码和验证码一律交给你亲自输入，屏幕上的银行卡 / 身份证 / 手机号在发送给模型前打码\n- 系统里有 Root / Shizuku 时可一键自动开启无障碍服务",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.118"
+    },
     {
       "versionName": "1.5.117",
       "versionCode": 297,
@@ -1280,27 +1304,6 @@
       ],
       "markdown": "- 修复：流式对话被 120 秒绝对墙钟掐断（#817）——callTimeout 的真实语义是「call 创建 → 响应体关闭」的绝对墙钟（覆盖响应体读取），此前作用于共享 OkHttpClient 把 SSE 流总时长硬性钉死在 requestTimeoutMs（默认 120s），推理型模型长输出中途报废\n- chatStream 改走 callTimeout=0 的流式派生 client（共享连接池）；非流式 chat() 保留原 callTimeout 作为单次请求硬上限，流式活性由 readTimeout 逐包保障",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.69"
-    },
-    {
-      "versionName": "1.5.68",
-      "versionCode": 248,
-      "tag": "v1.5.68",
-      "date": "2026-11-20",
-      "title": "v1.5.68 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "markdown parse anr",
-          "notes": [
-            "修复长任务期间 App「闪退」：真机日志实锤为结论气泡 Markdown 解析在主线程同步执行（超线性，88s 进程寿命主线程烧 85s CPU）→ 输入无响应 ANR → 进程被杀；重进后首帧重解析同一全文再次触发，故反复闪退",
-            "解析迁 Default 线程 + 50ms 合窗：主线程永不阻塞；流式 token 风暴窗口内塌缩为一次解析；重解析期间旧结果保持显示",
-            "流式期间超长结论只渲染尾部 16KB 切片（收束后恢复全文），流式渲染成本与文本长度解耦"
-          ]
-        }
-      ],
-      "markdown": "- 修复长任务期间 App「闪退」：真机日志实锤为结论气泡 Markdown 解析在主线程同步执行（超线性，88s 进程寿命主线程烧 85s CPU）→ 输入无响应 ANR → 进程被杀；重进后首帧重解析同一全文再次触发，故反复闪退\n- 解析迁 Default 线程 + 50ms 合窗：主线程永不阻塞；流式 token 风暴窗口内塌缩为一次解析；重解析期间旧结果保持显示\n- 流式期间超长结论只渲染尾部 16KB 切片（收束后恢复全文），流式渲染成本与文本长度解耦",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.68"
     }
   ]
 }
