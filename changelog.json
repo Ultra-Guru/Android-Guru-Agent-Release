@@ -1,28 +1,47 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-12T03:15:26Z",
+  "generatedAt": "2026-12-12T03:47:57Z",
   "latest": {
-    "versionName": "1.5.119",
-    "versionCode": 300,
-    "tag": "v1.5.119",
+    "versionName": "1.5.120",
+    "versionCode": 301,
+    "tag": "v1.5.120",
     "date": "2026-12-12",
-    "title": "v1.5.119 更新内容",
+    "title": "v1.5.120 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "truth source and naming",
+        "title": "mcp protocol negotiation",
         "notes": [
-          "项目名称统一为 Aroxagent：README 标题、仓库链接、克隆命令、贡献与星标组件、构建提示全部改到新仓库名（发布仓库名称不变）",
-          "README 的工具数、测试数改为脚本从源码推导的真实数字，不再手工维护：工具全景表按能力域重新统计，并补上了之前漏算的浏览器自动化和记忆工具",
-          "新增两条自动检查：工具数与源码不一致、或统计快照过期时，CI 会直接报错"
+          "连接 MCP 服务器时按服务器确认的协议版本回带版本请求头：服务器回应更新的修订版时不再被严格实现拒绝（此前握手成功但可能列不出工具）",
+          "手机作为 MCP 服务器供局域网调用时，握手回应改为「支持客户端请求的版本就原样回应」，不再固定回旧版本号"
         ]
       }
     ],
-    "markdown": "- 项目名称统一为 Aroxagent：README 标题、仓库链接、克隆命令、贡献与星标组件、构建提示全部改到新仓库名（发布仓库名称不变）\n- README 的工具数、测试数改为脚本从源码推导的真实数字，不再手工维护：工具全景表按能力域重新统计，并补上了之前漏算的浏览器自动化和记忆工具\n- 新增两条自动检查：工具数与源码不一致、或统计快照过期时，CI 会直接报错",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.119"
+    "markdown": "- 连接 MCP 服务器时按服务器确认的协议版本回带版本请求头：服务器回应更新的修订版时不再被严格实现拒绝（此前握手成功但可能列不出工具）\n- 手机作为 MCP 服务器供局域网调用时，握手回应改为「支持客户端请求的版本就原样回应」，不再固定回旧版本号",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.120"
   },
   "history": [
+    {
+      "versionName": "1.5.120",
+      "versionCode": 301,
+      "tag": "v1.5.120",
+      "date": "2026-12-12",
+      "title": "v1.5.120 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "mcp protocol negotiation",
+          "notes": [
+            "连接 MCP 服务器时按服务器确认的协议版本回带版本请求头：服务器回应更新的修订版时不再被严格实现拒绝（此前握手成功但可能列不出工具）",
+            "手机作为 MCP 服务器供局域网调用时，握手回应改为「支持客户端请求的版本就原样回应」，不再固定回旧版本号"
+          ]
+        }
+      ],
+      "markdown": "- 连接 MCP 服务器时按服务器确认的协议版本回带版本请求头：服务器回应更新的修订版时不再被严格实现拒绝（此前握手成功但可能列不出工具）\n- 手机作为 MCP 服务器供局域网调用时，握手回应改为「支持客户端请求的版本就原样回应」，不再固定回旧版本号",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.120"
+    },
     {
       "versionName": "1.5.119",
       "versionCode": 300,
@@ -1273,27 +1292,6 @@
       ],
       "markdown": "- 主图标换新：Viro invader 像素吉祥物 → 霓虹环形钻石品牌标（双断环 + 中心圆盘 + 菱形，青→品红渐变）\n- Adaptive 图标：前景/monochrome 迁为位图（drawable-nodpi 432px），图案实测占比 54% 完整落在 66dp 安全区（61%），任何 launcher 形状裁切不伤外环；背景保持纯白\n- Monochrome 主题图标同步重绘为新品牌剪影（外环 4 断口 + 内环 2 断口 + 圆盘挖菱形孔），Android 13+ 着色图标不再残留旧吉祥物\n- Legacy 五密度（mdpi→xxxhdpi）launcher/round 全套重出：图案 72% 居中构图，round 预裁圆形",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.72"
-    },
-    {
-      "versionName": "1.5.71",
-      "versionCode": 251,
-      "tag": "v1.5.71",
-      "date": "2026-11-20",
-      "title": "v1.5.71 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "settings pr4 content consolidation",
-          "notes": [
-            "设置中心内容收口：全局压缩分区、全局限速分区统一迁入「system.diagnostics 诊断档案」，档案级与全局级不再混排一页；原页面保留「相关设置 →」跳转行，点击直达新挂载点。",
-            "模型配置导入对话框：导入中状态在旋转屏幕后不再丢失；非预期异常（IO 等）不再导致导入按钮永久卡死，兜底复位并可重试。",
-            "键值编辑器（P2 表单）：键名自动去首尾空格并按 RFC 7230 校验合法性，大小写重复键去重，空 value 拦截，错误提示就地展示。"
-          ]
-        }
-      ],
-      "markdown": "- 设置中心内容收口：全局压缩分区、全局限速分区统一迁入「system.diagnostics 诊断档案」，档案级与全局级不再混排一页；原页面保留「相关设置 →」跳转行，点击直达新挂载点。\n- 模型配置导入对话框：导入中状态在旋转屏幕后不再丢失；非预期异常（IO 等）不再导致导入按钮永久卡死，兜底复位并可重试。\n- 键值编辑器（P2 表单）：键名自动去首尾空格并按 RFC 7230 校验合法性，大小写重复键去重，空 value 拦截，错误提示就地展示。",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.71"
     }
   ]
 }
