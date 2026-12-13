@@ -1,28 +1,77 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-13T06:44:15Z",
+  "generatedAt": "2026-12-13T07:43:27Z",
   "latest": {
-    "versionName": "1.5.122",
-    "versionCode": 303,
-    "tag": "v1.5.122",
+    "versionName": "1.5.123",
+    "versionCode": 304,
+    "tag": "v1.5.123",
     "date": "2026-12-13",
-    "title": "v1.5.122 更新内容",
+    "title": "v1.5.123 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "agent standards and android skill",
+        "title": "feat/agent cluster",
         "notes": [
-          "内置「Android 开发」技能，按业界通用的技能文件格式（SKILL.md）编写：Gradle、Compose、测试、调试、打包与环境约束",
-          "应用现在可以直接读取这种通用格式的技能文件，同一份技能也能在其它编码助手里使用",
-          "新增《命名规范与 Agent 开放标准对照》文档，把工具、函数、工具调用、工作流、技能、MCP 的业界定义与本仓命名逐项对照"
+          "新增「Agent 集群」独立工作面：左侧抽屉「工作台」分区里紧跟 Coding 模式之后，是与 Coding 模式隔离的独立页面（独立导航目的地，不共用 Coding 的会话与流）",
+          "Agent 集群的数据底座：集群任务、agent 槽位、子任务、约定块、产物、审计等数据模型与流事件格式（本增量只落数据层，暂无新增可见交互），并立下「中间过程不进主流」的契约：集群运行时主流只会出现结论，token 与工具进度只走小字 ticker 与详情面板",
+          "每个 agent 卡片的小字滚动条文案由固定模板生成（中英双语）：只陈述真实发生的工具调用与相位，未知数量一律省略，不由模型自造状态",
+          "集群认知循环：拆解 / 契约 / 派发 / 执行 / 验证 / 仲裁 / 综合八相推进，证据不过门不进结论，失败按类别恢复，预算用到 80% 自动收尾"
+        ]
+      },
+      {
+        "title": "feat/agent cluster",
+        "notes": [
+          "「Agent 集群」：与 Coding 模式隔离的独立工作面（左侧抽屉「工作台」分区、Coding 正下方），独立导航目的地、独立状态与存储，不共享 ViewModel / 会话 / 流",
+          "八相认知循环（`core:cluster-cognition`）：INTAKE → DECOMPOSE → CONTRACT → DELEGATE → EXECUTE ↔ VERIFY → ARBITRATE → SYNTHESIZE；拆解成环自动断链改串行、预算 80% 收尾、连续失败路由恢复",
+          "62 个集群工具（`core:cluster-tools`）：任务图 / 黑板上下文 / 通信协商 / 认知策略 / 验证链 / 工作区 / 可观测七族，全部经 `ClusterToolHost` 端口作用；每槽私有注册表（未授权工具整行不注册、单槽上限 8），授权闸 fail-closed（过期 / 越权 / 越角色 / 超风险上限一律拒绝，审计写失败即阻断），0 个进 CORE 常驻集",
+          "运行时原语（`core:cluster-engine`）：黑板 CAS（receiptId 幂等）、槽位钱包（CAS 原子扣减、预留-结算两段式）、工作区租约（同路径互斥、续租 / 撤销）、事件日志（seq 全局单调、游标 fail-closed、重放脱敏三级）、审计信封（写失败 BLOCKED_AUDIT）、检查点（tmp+rename 原子写）、运行状态机（问询 / 暂停旁路回原在途态）",
+          "运行时缝合（`ClusterRuntime`）：实现 `CognitionPhaseHost`（plan = lead 回合，execute = worker 并发回合）与 `ClusterToolHost`（六家族处理器落到黑板 / 钱包 / 租约 / 审计 / 检查点）；每槽独立 `ApexAgentEngine` 回合（上下文 fork 冷启动，不带完整父历史）",
+          "集群页面：主流只出结论、槽位最小卡 + 底部小字 ticker、详情面板（默认折叠）、置顶标签（≤6）、目标 / 验收启动表单、问答复答与确认弹窗；testTag `cluster_slot_<slotId>` / `cluster_pin_<slotId>`",
+          "集群设置分区（设置 → agent.cluster）：槽位上限 / 默认后端 / 置顶上限 / ticker 速度 / 回放级别，SharedPreferences 持久化（无思考档位类键）",
+          "隔离门禁 `scripts/check_cluster_boundaries.sh`：集群模块不得 import 思考档位与 slash-logic 包、不得出现 /logic 字面量"
         ]
       }
     ],
-    "markdown": "- 内置「Android 开发」技能，按业界通用的技能文件格式（SKILL.md）编写：Gradle、Compose、测试、调试、打包与环境约束\n- 应用现在可以直接读取这种通用格式的技能文件，同一份技能也能在其它编码助手里使用\n- 新增《命名规范与 Agent 开放标准对照》文档，把工具、函数、工具调用、工作流、技能、MCP 的业界定义与本仓命名逐项对照",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.122"
+    "markdown": "- 新增「Agent 集群」独立工作面：左侧抽屉「工作台」分区里紧跟 Coding 模式之后，是与 Coding 模式隔离的独立页面（独立导航目的地，不共用 Coding 的会话与流）\n- Agent 集群的数据底座：集群任务、agent 槽位、子任务、约定块、产物、审计等数据模型与流事件格式（本增量只落数据层，暂无新增可见交互），并立下「中间过程不进主流」的契约：集群运行时主流只会出现结论，token 与工具进度只走小字 ticker 与详情面板\n- 每个 agent 卡片的小字滚动条文案由固定模板生成（中英双语）：只陈述真实发生的工具调用与相位，未知数量一律省略，不由模型自造状态\n- 集群认知循环：拆解 / 契约 / 派发 / 执行 / 验证 / 仲裁 / 综合八相推进，证据不过门不进结论，失败按类别恢复，预算用到 80% 自动收尾\n\n---\n\n- 「Agent 集群」：与 Coding 模式隔离的独立工作面（左侧抽屉「工作台」分区、Coding 正下方），独立导航目的地、独立状态与存储，不共享 ViewModel / 会话 / 流\n- 八相认知循环（`core:cluster-cognition`）：INTAKE → DECOMPOSE → CONTRACT → DELEGATE → EXECUTE ↔ VERIFY → ARBITRATE → SYNTHESIZE；拆解成环自动断链改串行、预算 80% 收尾、连续失败路由恢复\n- 62 个集群工具（`core:cluster-tools`）：任务图 / 黑板上下文 / 通信协商 / 认知策略 / 验证链 / 工作区 / 可观测七族，全部经 `ClusterToolHost` 端口作用；每槽私有注册表（未授权工具整行不注册、单槽上限 8），授权闸 fail-closed（过期 / 越权 / 越角色 / 超风险上限一律拒绝，审计写失败即阻断），0 个进 CORE 常驻集\n- 运行时原语（`core:cluster-engine`）：黑板 CAS（receiptId 幂等）、槽位钱包（CAS 原子扣减、预留-结算两段式）、工作区租约（同路径互斥、续租 / 撤销）、事件日志（seq 全局单调、游标 fail-closed、重放脱敏三级）、审计信封（写失败 BLOCKED_AUDIT）、检查点（tmp+rename 原子写）、运行状态机（问询 / 暂停旁路回原在途态）\n- 运行时缝合（`ClusterRuntime`）：实现 `CognitionPhaseHost`（plan = lead 回合，execute = worker 并发回合）与 `ClusterToolHost`（六家族处理器落到黑板 / 钱包 / 租约 / 审计 / 检查点）；每槽独立 `ApexAgentEngine` 回合（上下文 fork 冷启动，不带完整父历史）\n- 集群页面：主流只出结论、槽位最小卡 + 底部小字 ticker、详情面板（默认折叠）、置顶标签（≤6）、目标 / 验收启动表单、问答复答与确认弹窗；testTag `cluster_slot_<slotId>` / `cluster_pin_<slotId>`\n- 集群设置分区（设置 → agent.cluster）：槽位上限 / 默认后端 / 置顶上限 / ticker 速度 / 回放级别，SharedPreferences 持久化（无思考档位类键）\n- 隔离门禁 `scripts/check_cluster_boundaries.sh`：集群模块不得 import 思考档位与 slash-logic 包、不得出现 /logic 字面量",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.123"
   },
   "history": [
+    {
+      "versionName": "1.5.123",
+      "versionCode": 304,
+      "tag": "v1.5.123",
+      "date": "2026-12-13",
+      "title": "v1.5.123 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "feat/agent cluster",
+          "notes": [
+            "新增「Agent 集群」独立工作面：左侧抽屉「工作台」分区里紧跟 Coding 模式之后，是与 Coding 模式隔离的独立页面（独立导航目的地，不共用 Coding 的会话与流）",
+            "Agent 集群的数据底座：集群任务、agent 槽位、子任务、约定块、产物、审计等数据模型与流事件格式（本增量只落数据层，暂无新增可见交互），并立下「中间过程不进主流」的契约：集群运行时主流只会出现结论，token 与工具进度只走小字 ticker 与详情面板",
+            "每个 agent 卡片的小字滚动条文案由固定模板生成（中英双语）：只陈述真实发生的工具调用与相位，未知数量一律省略，不由模型自造状态",
+            "集群认知循环：拆解 / 契约 / 派发 / 执行 / 验证 / 仲裁 / 综合八相推进，证据不过门不进结论，失败按类别恢复，预算用到 80% 自动收尾"
+          ]
+        },
+        {
+          "title": "feat/agent cluster",
+          "notes": [
+            "「Agent 集群」：与 Coding 模式隔离的独立工作面（左侧抽屉「工作台」分区、Coding 正下方），独立导航目的地、独立状态与存储，不共享 ViewModel / 会话 / 流",
+            "八相认知循环（`core:cluster-cognition`）：INTAKE → DECOMPOSE → CONTRACT → DELEGATE → EXECUTE ↔ VERIFY → ARBITRATE → SYNTHESIZE；拆解成环自动断链改串行、预算 80% 收尾、连续失败路由恢复",
+            "62 个集群工具（`core:cluster-tools`）：任务图 / 黑板上下文 / 通信协商 / 认知策略 / 验证链 / 工作区 / 可观测七族，全部经 `ClusterToolHost` 端口作用；每槽私有注册表（未授权工具整行不注册、单槽上限 8），授权闸 fail-closed（过期 / 越权 / 越角色 / 超风险上限一律拒绝，审计写失败即阻断），0 个进 CORE 常驻集",
+            "运行时原语（`core:cluster-engine`）：黑板 CAS（receiptId 幂等）、槽位钱包（CAS 原子扣减、预留-结算两段式）、工作区租约（同路径互斥、续租 / 撤销）、事件日志（seq 全局单调、游标 fail-closed、重放脱敏三级）、审计信封（写失败 BLOCKED_AUDIT）、检查点（tmp+rename 原子写）、运行状态机（问询 / 暂停旁路回原在途态）",
+            "运行时缝合（`ClusterRuntime`）：实现 `CognitionPhaseHost`（plan = lead 回合，execute = worker 并发回合）与 `ClusterToolHost`（六家族处理器落到黑板 / 钱包 / 租约 / 审计 / 检查点）；每槽独立 `ApexAgentEngine` 回合（上下文 fork 冷启动，不带完整父历史）",
+            "集群页面：主流只出结论、槽位最小卡 + 底部小字 ticker、详情面板（默认折叠）、置顶标签（≤6）、目标 / 验收启动表单、问答复答与确认弹窗；testTag `cluster_slot_<slotId>` / `cluster_pin_<slotId>`",
+            "集群设置分区（设置 → agent.cluster）：槽位上限 / 默认后端 / 置顶上限 / ticker 速度 / 回放级别，SharedPreferences 持久化（无思考档位类键）",
+            "隔离门禁 `scripts/check_cluster_boundaries.sh`：集群模块不得 import 思考档位与 slash-logic 包、不得出现 /logic 字面量"
+          ]
+        }
+      ],
+      "markdown": "- 新增「Agent 集群」独立工作面：左侧抽屉「工作台」分区里紧跟 Coding 模式之后，是与 Coding 模式隔离的独立页面（独立导航目的地，不共用 Coding 的会话与流）\n- Agent 集群的数据底座：集群任务、agent 槽位、子任务、约定块、产物、审计等数据模型与流事件格式（本增量只落数据层，暂无新增可见交互），并立下「中间过程不进主流」的契约：集群运行时主流只会出现结论，token 与工具进度只走小字 ticker 与详情面板\n- 每个 agent 卡片的小字滚动条文案由固定模板生成（中英双语）：只陈述真实发生的工具调用与相位，未知数量一律省略，不由模型自造状态\n- 集群认知循环：拆解 / 契约 / 派发 / 执行 / 验证 / 仲裁 / 综合八相推进，证据不过门不进结论，失败按类别恢复，预算用到 80% 自动收尾\n\n---\n\n- 「Agent 集群」：与 Coding 模式隔离的独立工作面（左侧抽屉「工作台」分区、Coding 正下方），独立导航目的地、独立状态与存储，不共享 ViewModel / 会话 / 流\n- 八相认知循环（`core:cluster-cognition`）：INTAKE → DECOMPOSE → CONTRACT → DELEGATE → EXECUTE ↔ VERIFY → ARBITRATE → SYNTHESIZE；拆解成环自动断链改串行、预算 80% 收尾、连续失败路由恢复\n- 62 个集群工具（`core:cluster-tools`）：任务图 / 黑板上下文 / 通信协商 / 认知策略 / 验证链 / 工作区 / 可观测七族，全部经 `ClusterToolHost` 端口作用；每槽私有注册表（未授权工具整行不注册、单槽上限 8），授权闸 fail-closed（过期 / 越权 / 越角色 / 超风险上限一律拒绝，审计写失败即阻断），0 个进 CORE 常驻集\n- 运行时原语（`core:cluster-engine`）：黑板 CAS（receiptId 幂等）、槽位钱包（CAS 原子扣减、预留-结算两段式）、工作区租约（同路径互斥、续租 / 撤销）、事件日志（seq 全局单调、游标 fail-closed、重放脱敏三级）、审计信封（写失败 BLOCKED_AUDIT）、检查点（tmp+rename 原子写）、运行状态机（问询 / 暂停旁路回原在途态）\n- 运行时缝合（`ClusterRuntime`）：实现 `CognitionPhaseHost`（plan = lead 回合，execute = worker 并发回合）与 `ClusterToolHost`（六家族处理器落到黑板 / 钱包 / 租约 / 审计 / 检查点）；每槽独立 `ApexAgentEngine` 回合（上下文 fork 冷启动，不带完整父历史）\n- 集群页面：主流只出结论、槽位最小卡 + 底部小字 ticker、详情面板（默认折叠）、置顶标签（≤6）、目标 / 验收启动表单、问答复答与确认弹窗；testTag `cluster_slot_<slotId>` / `cluster_pin_<slotId>`\n- 集群设置分区（设置 → agent.cluster）：槽位上限 / 默认后端 / 置顶上限 / ticker 速度 / 回放级别，SharedPreferences 持久化（无思考档位类键）\n- 隔离门禁 `scripts/check_cluster_boundaries.sh`：集群模块不得 import 思考档位与 slash-logic 包、不得出现 /logic 字面量",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.123"
+    },
     {
       "versionName": "1.5.122",
       "versionCode": 303,
@@ -1269,27 +1318,6 @@
       "pr": [],
       "markdown": "例行版本更新与稳定性改进。",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.75"
-    },
-    {
-      "versionName": "1.5.74",
-      "versionCode": 254,
-      "tag": "v1.5.74",
-      "date": "2026-11-21",
-      "title": "v1.5.74 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "agent task orb",
-          "notes": [
-            "任务动效指示器：agent 回答期间输入栏左下角固定显示「霓虹魔法环」27 帧循环动效（PR#920 品牌标动效版，彗星绕环一圈即一轮任务脉动），任务结束随组合消失",
-            "素材加工：源 GIF 9 关键帧质心对齐 + 边缘羽化后插值为 27 帧（相邻关键帧线性混合，总时长与源动画一致，环版 1.27s/轮），帧资源 drawable-nodpi 224px 逐帧 1:1 解码",
-            "实现口径：帧序经 array 资源 R 常量引用（不走 getIdentifier 反射），位图在 Default 调度器异步解码（运行期驻留约 5MB，离场即释放）；描述文案双语言镜像"
-          ]
-        }
-      ],
-      "markdown": "- 任务动效指示器：agent 回答期间输入栏左下角固定显示「霓虹魔法环」27 帧循环动效（PR#920 品牌标动效版，彗星绕环一圈即一轮任务脉动），任务结束随组合消失\n- 素材加工：源 GIF 9 关键帧质心对齐 + 边缘羽化后插值为 27 帧（相邻关键帧线性混合，总时长与源动画一致，环版 1.27s/轮），帧资源 drawable-nodpi 224px 逐帧 1:1 解码\n- 实现口径：帧序经 array 资源 R 常量引用（不走 getIdentifier 反射），位图在 Default 调度器异步解码（运行期驻留约 5MB，离场即释放）；描述文案双语言镜像",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.74"
     }
   ]
 }
