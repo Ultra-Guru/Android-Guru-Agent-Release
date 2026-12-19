@@ -1,30 +1,51 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-19T19:09:23Z",
+  "generatedAt": "2026-12-19T19:39:36Z",
   "latest": {
-    "versionName": "1.5.130",
-    "versionCode": 311,
-    "tag": "v1.5.130",
+    "versionName": "1.5.131",
+    "versionCode": 312,
+    "tag": "v1.5.131",
     "date": "2026-12-19",
-    "title": "v1.5.130 更新内容",
+    "title": "v1.5.131 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "security/mcp annotation trust",
+        "title": "feat/enforce interactive gate",
         "notes": [
-          "安全加固：MCP 服务器自报的「只读」声明默认不再采信。MCP 规范把工具注解定义为未受信任的提示 —— 此前任何第三方服务器只要把工具标成「只读」，就能让它免确认执行、在只读规划模式下放行、失败后被当作可安全重试的调用自动重放",
-          "未受信任服务器的全部工具现在按「未知远端能力」处理：默认权限档下每个会话首次使用需确认一次（「本会话允许」按服务器记账，一颗授权后同服务器本会话不再逐颗询问），不再自动重试，只读规划模式下一律拒绝",
-          "存量行为变化：已有服务器的配置里没有信任开关，升级后一律按未信任加载 —— 之前靠「只读」声明静默执行的 MCP 工具会重新弹出确认（每个服务器每个会话一次）。确认无误的服务器，在「市场 → 已安装 → MCP → 编辑」里打开「信任此服务器自报的「只读」声明」即可恢复；该开关只影响询问确认的频率，请仅对信任的服务器开启，保存后自动重连生效",
-          "App 自带的内置 MCP 服务器（github / search / fs / memory / thinking / rea / shrimp）是应用自身代码，不受影响：只读工具照常免确认",
-          "工具描述会标出「服务器声称只读但未受信任」的情况，模型与用户都能看到这颗工具不会按只读放行"
+          "TerminalExec（一次性执行）在启动前判定交互式命令并直接拒绝：裸解释器（python3 / node 等）、裸 shell、全屏终端程序（vim / less / man / top）、跟随输出（tail -f）、终端登录与交互式 ssh",
+          "宿主 shell（ShellExecute）走同一个判定，规则只有一处",
+          "拒绝原因带改法（带脚本或代码实参、`tail -n`、改走会话 TerminalCreate → TerminalWrite）；此前这类命令照样启动，空等到超时才被杀",
+          "带脚本或 `-c` 的解释器、`top -b` 批模式、带远程命令的 ssh、`--with-token` 等非交互写法不受影响；判定在审批门之前，不会先向用户弹确认"
         ]
       }
     ],
-    "markdown": "- 安全加固：MCP 服务器自报的「只读」声明默认不再采信。MCP 规范把工具注解定义为未受信任的提示 —— 此前任何第三方服务器只要把工具标成「只读」，就能让它免确认执行、在只读规划模式下放行、失败后被当作可安全重试的调用自动重放\n- 未受信任服务器的全部工具现在按「未知远端能力」处理：默认权限档下每个会话首次使用需确认一次（「本会话允许」按服务器记账，一颗授权后同服务器本会话不再逐颗询问），不再自动重试，只读规划模式下一律拒绝\n- 存量行为变化：已有服务器的配置里没有信任开关，升级后一律按未信任加载 —— 之前靠「只读」声明静默执行的 MCP 工具会重新弹出确认（每个服务器每个会话一次）。确认无误的服务器，在「市场 → 已安装 → MCP → 编辑」里打开「信任此服务器自报的「只读」声明」即可恢复；该开关只影响询问确认的频率，请仅对信任的服务器开启，保存后自动重连生效\n- App 自带的内置 MCP 服务器（github / search / fs / memory / thinking / rea / shrimp）是应用自身代码，不受影响：只读工具照常免确认\n- 工具描述会标出「服务器声称只读但未受信任」的情况，模型与用户都能看到这颗工具不会按只读放行",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.130"
+    "markdown": "- TerminalExec（一次性执行）在启动前判定交互式命令并直接拒绝：裸解释器（python3 / node 等）、裸 shell、全屏终端程序（vim / less / man / top）、跟随输出（tail -f）、终端登录与交互式 ssh\n- 宿主 shell（ShellExecute）走同一个判定，规则只有一处\n- 拒绝原因带改法（带脚本或代码实参、`tail -n`、改走会话 TerminalCreate → TerminalWrite）；此前这类命令照样启动，空等到超时才被杀\n- 带脚本或 `-c` 的解释器、`top -b` 批模式、带远程命令的 ssh、`--with-token` 等非交互写法不受影响；判定在审批门之前，不会先向用户弹确认",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.131"
   },
   "history": [
+    {
+      "versionName": "1.5.131",
+      "versionCode": 312,
+      "tag": "v1.5.131",
+      "date": "2026-12-19",
+      "title": "v1.5.131 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "feat/enforce interactive gate",
+          "notes": [
+            "TerminalExec（一次性执行）在启动前判定交互式命令并直接拒绝：裸解释器（python3 / node 等）、裸 shell、全屏终端程序（vim / less / man / top）、跟随输出（tail -f）、终端登录与交互式 ssh",
+            "宿主 shell（ShellExecute）走同一个判定，规则只有一处",
+            "拒绝原因带改法（带脚本或代码实参、`tail -n`、改走会话 TerminalCreate → TerminalWrite）；此前这类命令照样启动，空等到超时才被杀",
+            "带脚本或 `-c` 的解释器、`top -b` 批模式、带远程命令的 ssh、`--with-token` 等非交互写法不受影响；判定在审批门之前，不会先向用户弹确认"
+          ]
+        }
+      ],
+      "markdown": "- TerminalExec（一次性执行）在启动前判定交互式命令并直接拒绝：裸解释器（python3 / node 等）、裸 shell、全屏终端程序（vim / less / man / top）、跟随输出（tail -f）、终端登录与交互式 ssh\n- 宿主 shell（ShellExecute）走同一个判定，规则只有一处\n- 拒绝原因带改法（带脚本或代码实参、`tail -n`、改走会话 TerminalCreate → TerminalWrite）；此前这类命令照样启动，空等到超时才被杀\n- 带脚本或 `-c` 的解释器、`top -b` 批模式、带远程命令的 ssh、`--with-token` 等非交互写法不受影响；判定在审批门之前，不会先向用户弹确认",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.131"
+    },
     {
       "versionName": "1.5.130",
       "versionCode": 311,
@@ -1260,28 +1281,6 @@
       ],
       "markdown": "- 时间轴工具胶囊降噪：工具未开始运行（等待中）不再显示状态胶囊，开始运行才入场——「任务进行中」信号由输入栏左下动效球（PR#921）承担，两套皮肤（默认胶囊时间轴 / Rikka）同口径；被中止而停留在等待中的调用不回放",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.83"
-    },
-    {
-      "versionName": "1.5.82",
-      "versionCode": 262,
-      "tag": "v1.5.82",
-      "date": "2026-11-21",
-      "title": "v1.5.82 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "patch update flow",
-          "notes": [
-            "更新提醒「前往下载」改走应用内：发现新版本弹窗不再跳 GitHub 发布页，一键压栈进关于页（补丁的下载/合成/安装都在那里完成），与浮窗「查看」同款语义；无出口时保留浏览器兜底",
-            "「自动更新补丁」开关默认改为关闭（opt-in）：开启后启动静默检查新版本，命中即自动在后台下载增量补丁（应用级流水线 + 断点续传，签名预检/增量链可用性守卫，绝不自动下载全量包）",
-            "后台下载完成后补丁在关于页就绪展示，点「更新」拉起系统安装器完成补丁更新 —— 安装时机始终由用户主导；开关关闭时手动检查只查不下载（后台零流量）",
-            "双语开关文案与描述同步新语义（自动更新补丁 / Auto-update patches）"
-          ]
-        }
-      ],
-      "markdown": "- 更新提醒「前往下载」改走应用内：发现新版本弹窗不再跳 GitHub 发布页，一键压栈进关于页（补丁的下载/合成/安装都在那里完成），与浮窗「查看」同款语义；无出口时保留浏览器兜底\n- 「自动更新补丁」开关默认改为关闭（opt-in）：开启后启动静默检查新版本，命中即自动在后台下载增量补丁（应用级流水线 + 断点续传，签名预检/增量链可用性守卫，绝不自动下载全量包）\n- 后台下载完成后补丁在关于页就绪展示，点「更新」拉起系统安装器完成补丁更新 —— 安装时机始终由用户主导；开关关闭时手动检查只查不下载（后台零流量）\n- 双语开关文案与描述同步新语义（自动更新补丁 / Auto-update patches）",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.82"
     }
   ]
 }
