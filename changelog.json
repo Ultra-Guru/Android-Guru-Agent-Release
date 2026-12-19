@@ -1,28 +1,49 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-19T17:11:53Z",
+  "generatedAt": "2026-12-19T17:34:55Z",
   "latest": {
-    "versionName": "1.5.124",
-    "versionCode": 305,
-    "tag": "v1.5.124",
+    "versionName": "1.5.125",
+    "versionCode": 306,
+    "tag": "v1.5.125",
     "date": "2026-12-19",
-    "title": "v1.5.124 更新内容",
+    "title": "v1.5.125 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "chore/package rename arox",
+        "title": "market ledger",
         "notes": [
-          "代码包名整体更换为 com.arox.agent（Kotlin 包 / AIDL / JNI / 跨 APK 契约 / CI 与脚本），与仓库名 Aroxagent 对齐",
-          "应用身份（applicationId）保持不变：已有安装可以照常覆盖升级，Ubuntu 环境、工作区、保险库与记忆全部保留",
-          "升级后无障碍服务需要重新开启一次（系统设置 → 无障碍），Root / Shizuku 设备可自动修复"
+          "市场新增安装账本：每次从市场安装技能、MCP 服务器或连接器成功后，记录来源、版本和内容指纹",
+          "账本可校验已安装内容是否被改动，重装时保留首次安装时间并计次",
+          "这是市场重构的第一步，卸载同步、已安装清单页和回滚会在后续版本补上"
         ]
       }
     ],
-    "markdown": "- 代码包名整体更换为 com.arox.agent（Kotlin 包 / AIDL / JNI / 跨 APK 契约 / CI 与脚本），与仓库名 Aroxagent 对齐\n- 应用身份（applicationId）保持不变：已有安装可以照常覆盖升级，Ubuntu 环境、工作区、保险库与记忆全部保留\n- 升级后无障碍服务需要重新开启一次（系统设置 → 无障碍），Root / Shizuku 设备可自动修复",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.124"
+    "markdown": "- 市场新增安装账本：每次从市场安装技能、MCP 服务器或连接器成功后，记录来源、版本和内容指纹\n- 账本可校验已安装内容是否被改动，重装时保留首次安装时间并计次\n- 这是市场重构的第一步，卸载同步、已安装清单页和回滚会在后续版本补上",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.125"
   },
   "history": [
+    {
+      "versionName": "1.5.125",
+      "versionCode": 306,
+      "tag": "v1.5.125",
+      "date": "2026-12-19",
+      "title": "v1.5.125 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "market ledger",
+          "notes": [
+            "市场新增安装账本：每次从市场安装技能、MCP 服务器或连接器成功后，记录来源、版本和内容指纹",
+            "账本可校验已安装内容是否被改动，重装时保留首次安装时间并计次",
+            "这是市场重构的第一步，卸载同步、已安装清单页和回滚会在后续版本补上"
+          ]
+        }
+      ],
+      "markdown": "- 市场新增安装账本：每次从市场安装技能、MCP 服务器或连接器成功后，记录来源、版本和内容指纹\n- 账本可校验已安装内容是否被改动，重装时保留首次安装时间并计次\n- 这是市场重构的第一步，卸载同步、已安装清单页和回滚会在后续版本补上",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.125"
+    },
     {
       "versionName": "1.5.124",
       "versionCode": 305,
@@ -1297,20 +1318,6 @@
       ],
       "markdown": "- 修复「MCP null」全链失效：部分网关把流式 tool_calls 的 function.name 发成 JSON null（或参数续块重复携带 null 名），kotlinx 的 JsonNull.content 会返回字面串 \"null\"，旧解析把它当真名透传 —— 模型明明调用的是有效 MCP 工具（如 McpGithubCreateIssue），引擎却收到 \"Tool 'null' not found (255 tools registered)\"，连环重试 20+ 次直至任务报废\n- 三层同修：① 解析层（StreamingOpenAiClient 流式 + 非流式）tool_calls 的 id/name/arguments 改用 contentOrNull，JSON null 一律视为字段缺席（与 finish_reason 等既有防御同款）；② 累积器（StreamingToolCallAccumulator）拒收字面 \"null\" 名分片，参数续块不再反向覆盖首片的正确工具名；③ MCP 工具清单（McpClient.listTools）同源 JsonNull 陷阱修复，远端服务器把 name/description 序列化成 null 时不再注册出 \"MCP server/null\" 幽灵条目\n- 空名 / \"null\" 名到达执行器时改发专项指引文案（明说「名称在传输中丢失，请原样重发一次完整调用」），替代旧的通用 \"Tool 'null' not found + 类别清单\"（该文案只会诱导模型继续换名硬猜）；普通未知工具 id 的相近建议文案保持不变\n- 搜索通道提示语（ChatToolkitStore）displayName 空缺时不再插值出「MCP「null」」诱导模型幻觉调用\n- 附回归测试：ToolCallJsonNullNameTest（SSE 伪造帧）/ StreamingToolCallAccumulatorNullGuardTest / DegenerateToolNameGuidanceTest",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.77"
-    },
-    {
-      "versionName": "1.5.76",
-      "versionCode": 256,
-      "tag": "v1.5.76",
-      "date": "2026-11-21",
-      "title": "v1.5.76 更新内容",
-      "notes": [
-        "例行版本更新与稳定性改进。"
-      ],
-      "images": [],
-      "pr": [],
-      "markdown": "例行版本更新与稳定性改进。",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.76"
     }
   ]
 }
