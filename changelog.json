@@ -1,38 +1,45 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-19T20:19:51Z",
+  "generatedAt": "2026-12-19T20:38:43Z",
   "latest": {
-    "versionName": "1.5.133",
-    "versionCode": 314,
-    "tag": "v1.5.133",
+    "versionName": "1.5.134",
+    "versionCode": 315,
+    "tag": "v1.5.134",
     "date": "2026-12-19",
-    "title": "v1.5.133 更新内容",
+    "title": "v1.5.134 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "security/mcp call proxy trust",
+        "title": "fix/plan mode test thread safety",
         "notes": [
-          "安全加固：`McpCall` 代理工具（`McpCall(server, tool, args)`）现在继承目标服务器的信任态。上一版给未受信任服务器的工具加回的确认，此前可以被 `McpCall` 绕过 —— 代理自带固定注解，不管目标服务器受不受信任都静默执行",
-          "代理调用的目标服务器未受信任（或尚未配置）时，进入与该服务器一等工具相同的确认面；「本会话允许」记在目标服务器上，与它的一等工具共用那一次授权。目标受信任（App 内置 / 已打开信任开关）时行为不变，不会多问",
-          "代理在任何目标下都不按只读放行、不自动重试；设置界面给 `McpCall` 写入的「本会话允许」不再连带放行未受信任的服务器（代理只认目标服务器的授权）；拒绝一次后，本会话内对未受信任服务器的代理调用直接拒绝",
-          "「服务器声称只读但未受信任」的工具描述提示改为对所有权限档位都成立的措辞：宿主不按只读对待，运行前可能确认或拒绝，被拒后不要重试或绕过（原文断言「仍需确认」，在全自动 / 接受编辑档位下并不属实）",
-          "按预置定义重建配置时不再丢失信任决定：内置条目恒保持受信任；你在第三方条目上打开的信任开关不会随启动预置、沙箱预置或官方 GitHub MCP 工具集弹窗的重建被悄悄关掉（换了传输形态的条目除外 —— 那是另一台服务器，不继承旧信任）",
-          "兼容性：全自动（BYPASS）/ 接受编辑（ACCEPT_EDITS）档位的行为未变（仍不在风险门确认）；只读规划（PLAN）下 `McpCall` 照旧被拒绝"
-        ]
-      },
-      {
-        "title": "fix/mcp title and version header",
-        "notes": [
-          "MCP 客户端读取工具顶层的 `title`（规范自 2025-06-18 起的位置），更早服务器放在 `annotations` 里的照旧兼容",
-          "逆向 MCP 主机对带无效或不受支持 `MCP-Protocol-Version` 头的请求回 400 并列出支持的版本（规范要求）；不带该头的请求照常放行"
+          "PlanModeHumanControlTest 改用线程安全的事件表：收集协程在别的线程追加、测试线程同时遍历，普通列表在 CI 高负载时会抛 ConcurrentModificationException（main 合并后的 CI 实录）；仅测试代码，不影响运行时行为"
         ]
       }
     ],
-    "markdown": "- 安全加固：`McpCall` 代理工具（`McpCall(server, tool, args)`）现在继承目标服务器的信任态。上一版给未受信任服务器的工具加回的确认，此前可以被 `McpCall` 绕过 —— 代理自带固定注解，不管目标服务器受不受信任都静默执行\n- 代理调用的目标服务器未受信任（或尚未配置）时，进入与该服务器一等工具相同的确认面；「本会话允许」记在目标服务器上，与它的一等工具共用那一次授权。目标受信任（App 内置 / 已打开信任开关）时行为不变，不会多问\n- 代理在任何目标下都不按只读放行、不自动重试；设置界面给 `McpCall` 写入的「本会话允许」不再连带放行未受信任的服务器（代理只认目标服务器的授权）；拒绝一次后，本会话内对未受信任服务器的代理调用直接拒绝\n- 「服务器声称只读但未受信任」的工具描述提示改为对所有权限档位都成立的措辞：宿主不按只读对待，运行前可能确认或拒绝，被拒后不要重试或绕过（原文断言「仍需确认」，在全自动 / 接受编辑档位下并不属实）\n- 按预置定义重建配置时不再丢失信任决定：内置条目恒保持受信任；你在第三方条目上打开的信任开关不会随启动预置、沙箱预置或官方 GitHub MCP 工具集弹窗的重建被悄悄关掉（换了传输形态的条目除外 —— 那是另一台服务器，不继承旧信任）\n- 兼容性：全自动（BYPASS）/ 接受编辑（ACCEPT_EDITS）档位的行为未变（仍不在风险门确认）；只读规划（PLAN）下 `McpCall` 照旧被拒绝\n\n---\n\n- MCP 客户端读取工具顶层的 `title`（规范自 2025-06-18 起的位置），更早服务器放在 `annotations` 里的照旧兼容\n- 逆向 MCP 主机对带无效或不受支持 `MCP-Protocol-Version` 头的请求回 400 并列出支持的版本（规范要求）；不带该头的请求照常放行",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.133"
+    "markdown": "- PlanModeHumanControlTest 改用线程安全的事件表：收集协程在别的线程追加、测试线程同时遍历，普通列表在 CI 高负载时会抛 ConcurrentModificationException（main 合并后的 CI 实录）；仅测试代码，不影响运行时行为",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.134"
   },
   "history": [
+    {
+      "versionName": "1.5.134",
+      "versionCode": 315,
+      "tag": "v1.5.134",
+      "date": "2026-12-19",
+      "title": "v1.5.134 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "fix/plan mode test thread safety",
+          "notes": [
+            "PlanModeHumanControlTest 改用线程安全的事件表：收集协程在别的线程追加、测试线程同时遍历，普通列表在 CI 高负载时会抛 ConcurrentModificationException（main 合并后的 CI 实录）；仅测试代码，不影响运行时行为"
+          ]
+        }
+      ],
+      "markdown": "- PlanModeHumanControlTest 改用线程安全的事件表：收集协程在别的线程追加、测试线程同时遍历，普通列表在 CI 高负载时会抛 ConcurrentModificationException（main 合并后的 CI 实录）；仅测试代码，不影响运行时行为",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.134"
+    },
     {
       "versionName": "1.5.133",
       "versionCode": 314,
@@ -1286,29 +1293,6 @@
       ],
       "markdown": "- 任务剧本 agent 工具通道：PlaybookQuery 工具三动作（list 剧本清单+挂载态 / stage 按需取幕子提示词与验收 / advance 自报幕完成）——agent 主动面补全，与指令注入被动面互补\n- 幕推进双通道调和：回包章节头判定（被动）+ agent 工具自报（主动，显式工具调用语义信任直推）汇入同一控制器状态机；推进即系统消息 + extras 热重织\n- PlaybookSessionStore 会话桥：控制器快照下行 / 工具命令上行（replay=1 不丢首令），工具线程永不直接改 VM 状态\n- 工具注册挂在 PlaybookModule 供给链异步补注册（ToolModule 贴预算红线不碰，registryVersion 自增驱动 UI 快照失效）\n- 末幕 advance 引导输出《剧本完成》收尾而非硬推；坏参数/越界/误报 id 全防御式报错\n- 新增 PlaybookToolTest 10 例（三动作/快照桥/末幕引导/坏参数）+ 控制器手动推进与快照发布测试",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.86"
-    },
-    {
-      "versionName": "1.5.85",
-      "versionCode": 265,
-      "tag": "v1.5.85",
-      "date": "2026-11-22",
-      "title": "v1.5.85 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "task playbooks ui",
-          "notes": [
-            "任务剧本 app 接线：发送前识别（建议条「检测到 X 任务 → 挂载剧本？」，SUGGEST 默认档，可切 auto 静默/off 关闭）——`AgentSettings.playbookAutoMount` 持久化",
-            "挂载态 chip「剧本《X》·幕k/n」+ 幕进度弹层（各幕标题/状态、点击跳幕、卸载）；幕推进由回包章节头判定（诚实门：空洞产出不静默放行），推进即系统消息 + extras 热重织",
-            "剧本指令并入 sessionExtras 管道（零引擎接口变更，四条引擎线统一生效）；幕侦察附录随幕激活注入",
-            "模板工坊「发送到 Coding 屏」：生成结果手递手为 Coding 屏待发送条（[发送]/[丢弃]），补齐「使用模板」只有剪贴板的断环",
-            "新增组件：CodePlaybookController（识别/挂载/幕推进单点）+ PlaybookModule（playbooks.json 单例播种）+ UI 四件套；strings 双语镜像"
-          ]
-        }
-      ],
-      "markdown": "- 任务剧本 app 接线：发送前识别（建议条「检测到 X 任务 → 挂载剧本？」，SUGGEST 默认档，可切 auto 静默/off 关闭）——`AgentSettings.playbookAutoMount` 持久化\n- 挂载态 chip「剧本《X》·幕k/n」+ 幕进度弹层（各幕标题/状态、点击跳幕、卸载）；幕推进由回包章节头判定（诚实门：空洞产出不静默放行），推进即系统消息 + extras 热重织\n- 剧本指令并入 sessionExtras 管道（零引擎接口变更，四条引擎线统一生效）；幕侦察附录随幕激活注入\n- 模板工坊「发送到 Coding 屏」：生成结果手递手为 Coding 屏待发送条（[发送]/[丢弃]），补齐「使用模板」只有剪贴板的断环\n- 新增组件：CodePlaybookController（识别/挂载/幕推进单点）+ PlaybookModule（playbooks.json 单例播种）+ UI 四件套；strings 双语镜像",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.85"
     }
   ]
 }
