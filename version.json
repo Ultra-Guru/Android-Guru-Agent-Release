@@ -1,35 +1,35 @@
 {
-  "versionName": "1.5.132",
-  "versionCode": 313,
-  "tag": "v1.5.132",
-  "publishedAt": "2026-12-19T20:13:05Z",
-  "releasePage": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.132",
+  "versionName": "1.5.133",
+  "versionCode": 314,
+  "tag": "v1.5.133",
+  "publishedAt": "2026-12-19T20:32:07Z",
+  "releasePage": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.133",
   "download": {
     "arm64": {
-      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.132/ApexAgent-v1.5.132-release-arm64-8a893dea.apk",
-      "sizeBytes": 349178314,
-      "sha256": "3ddd497d6c3dd77301e5dc825962945618726273228f907555353c2e26029f8e"
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.133/ApexAgent-v1.5.133-release-arm64-a54c78b3.apk",
+      "sizeBytes": 349179833,
+      "sha256": "e35d7514c78c503c4c566e4c3973577380280eb8122f5263fb42e1d64a69c4fd"
     },
     "universal": {
-      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.132/ApexAgent-v1.5.132-release-universal-8a893dea.apk",
-      "sizeBytes": 964076416,
-      "sha256": "2f047c8ddc04f94aa625d90e53ed9a8a9658351a8d362dd187ac3253faceb59b"
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.133/ApexAgent-v1.5.133-release-universal-a54c78b3.apk",
+      "sizeBytes": 964077935,
+      "sha256": "35a2e86d056c2147f5ffea7f587cc25f420beacc1622ee8a56caee521e633e17"
     }
   },
   "patch": {
     "arm64": {
-      "fromTag": "v1.5.131",
-      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.132/patch_arm64_v1.5.131_to_v1.5.132.vcdiff",
-      "sizeBytes": 21978922,
-      "sha256": "dd857c435667862ab540d14fb781b203001a9ff6c20c65e6312d4c5e63bd7094"
+      "fromTag": "v1.5.132",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.133/patch_arm64_v1.5.132_to_v1.5.133.vcdiff",
+      "sizeBytes": 10462365,
+      "sha256": "a688cdd72ad20e1e266fce13e54f349ee568e9d3a2c37b746022ec22eb4e7762"
     },
     "universal": {
-      "fromTag": "v1.5.131",
-      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.132/patch_universal_v1.5.131_to_v1.5.132.vcdiff",
-      "sizeBytes": 21982742,
-      "sha256": "151a467ae88ab31ba7d0336debc502ca9a4d8113e4208a4622e315cbf17c00ae"
+      "fromTag": "v1.5.132",
+      "url": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/download/v1.5.133/patch_universal_v1.5.132_to_v1.5.133.vcdiff",
+      "sizeBytes": 10457130,
+      "sha256": "db0cc0ac484548eaef45392412dd4606a2a78e246ece9b4f2556a35eddf49afa"
     }
   },
-  "commitSha": "8a893dea3c48f671027442430447819402d10e04",
+  "commitSha": "a54c78b3b6f3afa8a7932541bcd15a8137b4a802",
   "signingCertSha256": "bcb9dfdd9b2e197c90ab19fb80fa68fcbf9a9f180702d51b268069538303c913"
 }
