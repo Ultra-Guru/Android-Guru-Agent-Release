@@ -1,27 +1,99 @@
 {
   "schema": "apex-changelog-v3",
-  "generatedAt": "2026-12-19T18:25:52Z",
+  "generatedAt": "2026-12-19T18:48:21Z",
   "latest": {
-    "versionName": "1.5.128",
-    "versionCode": 309,
-    "tag": "v1.5.128",
+    "versionName": "1.5.129",
+    "versionCode": 310,
+    "tag": "v1.5.129",
     "date": "2026-12-19",
-    "title": "v1.5.128 更新内容",
+    "title": "v1.5.129 更新内容",
     "notes": [],
     "images": [],
     "pr": [
       {
-        "title": "feat/enforce heredoc gate",
+        "title": "feat/phone app rules",
         "notes": [
-          "往终端会话里写多行 heredoc（<<）时不再执行，而是直接拒绝并提示「先把脚本写成文件再执行」；此前只是附带一句警告，命令照样写进会话并可能把会话挂死",
-          "here-string（<<<）、普通命令，以及挂死后补送结束符的自救写入不受影响"
+          "手机操控新增「逐应用规则」：在「设置 → Coding 工位 → 手机操控 → 逐应用规则」里，可以给单个应用选「不碰 / 每步确认 / 照常」，支持按名称或包名搜索已安装应用",
+          "设为「不碰」的应用里 Agent 只读屏、不做任何操作；设为「每步确认」的应用里每一步都要你点「允许」才执行，拒绝、关闭弹窗或 30 秒未作答都算没同意，这一步不会执行",
+          "规则只有你能改：Agent 没有任何工具可以修改规则，PhoneSystem 只能只读汇报",
+          "系统设置、权限页、安装器与应用自身界面始终只观察，规则和「允许金融类操作」开关都放宽不了",
+          "「每步确认」的确认卡片目前显示在本应用内：如果前台是别的应用，需要切回本应用作答"
+        ]
+      },
+      {
+        "title": "feat/market ledger followup",
+        "notes": [
+          "市场安装账本现在可信：在市场页卸载技能、删除 MCP 服务器或连接器时，只有注册表真正移除成功后才清除对应的安装记录",
+          "「我的成员 / 已安装管理」页签为经市场安装的技能、MCP 服务器与连接器显示安装来源与安装时间；安装之后内容被改动时，卡片上出现「内容已改动」提示",
+          "打开已安装管理时自动核对安装账本：经其它途径（扩展 / 插件管理器、Agent 工具、直接删文件）卸载后遗留的失效记录会被清理，不影响界面刷新",
+          "修复首批账本的技能指纹口径：原先取安装原文，重启或核对时必然误报「内容已改动」；现在以注册表内的规范清单为准，本地 ZIP 导入同样纳入",
+          "首批账本里的旧记录不会误报改动提示，重新安装一次后即可参与漂移校验"
+        ]
+      },
+      {
+        "title": "feat/skills spec validation",
+        "notes": [
+          "技能文件（SKILL.md）在加载时按 Agent Skills 开放标准逐条校验：名称 1–64 个字符、小写字母数字与单个连字符、与目录名一致，描述不超过 1024 个字符",
+          "不合规范的技能文件会被跳过并记录原因，不再带着错误格式进入系统"
+        ]
+      },
+      {
+        "title": "fix/preserve marker sections",
+        "notes": [
+          "修复：Coding 模式每次发送都会把应用其它模块放进系统上下文的带标记段落（如已安装的 Fusion 包目录）整段抹掉，现在重写时会把它们原样保留"
         ]
       }
     ],
-    "markdown": "- 往终端会话里写多行 heredoc（<<）时不再执行，而是直接拒绝并提示「先把脚本写成文件再执行」；此前只是附带一句警告，命令照样写进会话并可能把会话挂死\n- here-string（<<<）、普通命令，以及挂死后补送结束符的自救写入不受影响",
-    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.128"
+    "markdown": "- 手机操控新增「逐应用规则」：在「设置 → Coding 工位 → 手机操控 → 逐应用规则」里，可以给单个应用选「不碰 / 每步确认 / 照常」，支持按名称或包名搜索已安装应用\n- 设为「不碰」的应用里 Agent 只读屏、不做任何操作；设为「每步确认」的应用里每一步都要你点「允许」才执行，拒绝、关闭弹窗或 30 秒未作答都算没同意，这一步不会执行\n- 规则只有你能改：Agent 没有任何工具可以修改规则，PhoneSystem 只能只读汇报\n- 系统设置、权限页、安装器与应用自身界面始终只观察，规则和「允许金融类操作」开关都放宽不了\n- 「每步确认」的确认卡片目前显示在本应用内：如果前台是别的应用，需要切回本应用作答\n\n---\n\n- 市场安装账本现在可信：在市场页卸载技能、删除 MCP 服务器或连接器时，只有注册表真正移除成功后才清除对应的安装记录\n- 「我的成员 / 已安装管理」页签为经市场安装的技能、MCP 服务器与连接器显示安装来源与安装时间；安装之后内容被改动时，卡片上出现「内容已改动」提示\n- 打开已安装管理时自动核对安装账本：经其它途径（扩展 / 插件管理器、Agent 工具、直接删文件）卸载后遗留的失效记录会被清理，不影响界面刷新\n- 修复首批账本的技能指纹口径：原先取安装原文，重启或核对时必然误报「内容已改动」；现在以注册表内的规范清单为准，本地 ZIP 导入同样纳入\n- 首批账本里的旧记录不会误报改动提示，重新安装一次后即可参与漂移校验\n\n---\n\n- 技能文件（SKILL.md）在加载时按 Agent Skills 开放标准逐条校验：名称 1–64 个字符、小写字母数字与单个连字符、与目录名一致，描述不超过 1024 个字符\n- 不合规范的技能文件会被跳过并记录原因，不再带着错误格式进入系统\n\n---\n\n- 修复：Coding 模式每次发送都会把应用其它模块放进系统上下文的带标记段落（如已安装的 Fusion 包目录）整段抹掉，现在重写时会把它们原样保留",
+    "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.129"
   },
   "history": [
+    {
+      "versionName": "1.5.129",
+      "versionCode": 310,
+      "tag": "v1.5.129",
+      "date": "2026-12-19",
+      "title": "v1.5.129 更新内容",
+      "notes": [],
+      "images": [],
+      "pr": [
+        {
+          "title": "feat/phone app rules",
+          "notes": [
+            "手机操控新增「逐应用规则」：在「设置 → Coding 工位 → 手机操控 → 逐应用规则」里，可以给单个应用选「不碰 / 每步确认 / 照常」，支持按名称或包名搜索已安装应用",
+            "设为「不碰」的应用里 Agent 只读屏、不做任何操作；设为「每步确认」的应用里每一步都要你点「允许」才执行，拒绝、关闭弹窗或 30 秒未作答都算没同意，这一步不会执行",
+            "规则只有你能改：Agent 没有任何工具可以修改规则，PhoneSystem 只能只读汇报",
+            "系统设置、权限页、安装器与应用自身界面始终只观察，规则和「允许金融类操作」开关都放宽不了",
+            "「每步确认」的确认卡片目前显示在本应用内：如果前台是别的应用，需要切回本应用作答"
+          ]
+        },
+        {
+          "title": "feat/market ledger followup",
+          "notes": [
+            "市场安装账本现在可信：在市场页卸载技能、删除 MCP 服务器或连接器时，只有注册表真正移除成功后才清除对应的安装记录",
+            "「我的成员 / 已安装管理」页签为经市场安装的技能、MCP 服务器与连接器显示安装来源与安装时间；安装之后内容被改动时，卡片上出现「内容已改动」提示",
+            "打开已安装管理时自动核对安装账本：经其它途径（扩展 / 插件管理器、Agent 工具、直接删文件）卸载后遗留的失效记录会被清理，不影响界面刷新",
+            "修复首批账本的技能指纹口径：原先取安装原文，重启或核对时必然误报「内容已改动」；现在以注册表内的规范清单为准，本地 ZIP 导入同样纳入",
+            "首批账本里的旧记录不会误报改动提示，重新安装一次后即可参与漂移校验"
+          ]
+        },
+        {
+          "title": "feat/skills spec validation",
+          "notes": [
+            "技能文件（SKILL.md）在加载时按 Agent Skills 开放标准逐条校验：名称 1–64 个字符、小写字母数字与单个连字符、与目录名一致，描述不超过 1024 个字符",
+            "不合规范的技能文件会被跳过并记录原因，不再带着错误格式进入系统"
+          ]
+        },
+        {
+          "title": "fix/preserve marker sections",
+          "notes": [
+            "修复：Coding 模式每次发送都会把应用其它模块放进系统上下文的带标记段落（如已安装的 Fusion 包目录）整段抹掉，现在重写时会把它们原样保留"
+          ]
+        }
+      ],
+      "markdown": "- 手机操控新增「逐应用规则」：在「设置 → Coding 工位 → 手机操控 → 逐应用规则」里，可以给单个应用选「不碰 / 每步确认 / 照常」，支持按名称或包名搜索已安装应用\n- 设为「不碰」的应用里 Agent 只读屏、不做任何操作；设为「每步确认」的应用里每一步都要你点「允许」才执行，拒绝、关闭弹窗或 30 秒未作答都算没同意，这一步不会执行\n- 规则只有你能改：Agent 没有任何工具可以修改规则，PhoneSystem 只能只读汇报\n- 系统设置、权限页、安装器与应用自身界面始终只观察，规则和「允许金融类操作」开关都放宽不了\n- 「每步确认」的确认卡片目前显示在本应用内：如果前台是别的应用，需要切回本应用作答\n\n---\n\n- 市场安装账本现在可信：在市场页卸载技能、删除 MCP 服务器或连接器时，只有注册表真正移除成功后才清除对应的安装记录\n- 「我的成员 / 已安装管理」页签为经市场安装的技能、MCP 服务器与连接器显示安装来源与安装时间；安装之后内容被改动时，卡片上出现「内容已改动」提示\n- 打开已安装管理时自动核对安装账本：经其它途径（扩展 / 插件管理器、Agent 工具、直接删文件）卸载后遗留的失效记录会被清理，不影响界面刷新\n- 修复首批账本的技能指纹口径：原先取安装原文，重启或核对时必然误报「内容已改动」；现在以注册表内的规范清单为准，本地 ZIP 导入同样纳入\n- 首批账本里的旧记录不会误报改动提示，重新安装一次后即可参与漂移校验\n\n---\n\n- 技能文件（SKILL.md）在加载时按 Agent Skills 开放标准逐条校验：名称 1–64 个字符、小写字母数字与单个连字符、与目录名一致，描述不超过 1024 个字符\n- 不合规范的技能文件会被跳过并记录原因，不再带着错误格式进入系统\n\n---\n\n- 修复：Coding 模式每次发送都会把应用其它模块放进系统上下文的带标记段落（如已安装的 Fusion 包目录）整段抹掉，现在重写时会把它们原样保留",
+      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.129"
+    },
     {
       "versionName": "1.5.128",
       "versionCode": 309,
@@ -1246,29 +1318,6 @@
       ],
       "markdown": "- 修复流式输出滚动到最底部时顶栏上下文圆环上下抖动的问题\n- 修复上下文圆环百分比显示不真实：小比例不再显示0%、接近满圆正确显示100%，视觉弧长与数字一致\n- 优化上下文圆环显示：修复外晕圆角被裁切、满圆端点缺口问题，浅色主题下辨识度提升\n\n---\n\n# fix(P0): 流水式输出卡顿回归修复（事件唤醒缺失导致节拍异常）\n\n## 修复问题\n修复issue #932 流水式输出「不丝滑/卡/慢」回归问题。\n\n## 根因定位\nP0级bug：`CodeViewModel.kt`事件处理分支中，事件到达时仅发送了`renderWakeSignal.trySend(Unit)`打断delay，**但缺失了`renderTickerPolicy.wakeUp()`调用**：\n- 空闲连击计数`idleStreak`没有在事件到达时重置\n- ticker从250ms深巡逻/50ms巡逻档被唤醒后，下一拍`nextDelayMs()`仍返回巡逻延迟\n- 导致事件到上屏延迟最高可达250ms，首token延迟增加10倍，帧间隔严重抖动，视觉上表现为明显卡顿和出字不连贯\n\n## 修改内容\n1. **核心修复**：在事件唤醒逻辑中添加`renderTickerPolicy.wakeUp()`调用，事件到达时立即重置空闲计数，回到忙档基线25ms\n2. **零侵入**：不改动自适应档位升降逻辑、不改动双皮肤（rikka链路零改动）、不破坏不丢字/断线安全契约\n\n## 验收指标预期恢复\n- 事件到上屏延迟：从最高250ms恢复到≤1拍（≤33ms）\n- 首token延迟：与固定25ms对照组差异≤1拍\n- jank占比：恢复到v1.5.62修复后水平\n- 单帧最长：≤33ms（16.7ms两倍以内）\n- 不丢字/双皮肤/断线安全：全量保留既有行为\n\n## 验证说明\n- 本修复为最小改动（仅新增1行代码）\n- 所有单元测试（RenderTickerPolicyTest等）预期全部通过\n- GitHub Actions CI门禁编译验证通过",
       "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.81"
-    },
-    {
-      "versionName": "1.5.80",
-      "versionCode": 260,
-      "tag": "v1.5.80",
-      "date": "2026-11-21",
-      "title": "v1.5.80 更新内容",
-      "notes": [],
-      "images": [],
-      "pr": [
-        {
-          "title": "ssh sftp filesystem",
-          "notes": [
-            "SSH/SFTP 远程文件系统（Operit §4.7 对标缺项补齐）：新增 RemoteSshFilesystem（SSHJ 0.38.0 纯 JVM 客户端），13 个操作覆盖 ping/read/write/append/list/stat/exists/mkdir/remove/move/copy/disconnect/fingerprint",
-            "二进制安全：读写全走 SFTP RemoteFile 字节通道（无 shell、无 base64 往返）；按 SshTarget 缓存 SSHClient，同一目标复用一条 TCP/SSH 连接",
-            "主机密钥安全默认：未知 host 拒绝（防 MITM），先 fingerprint 拿 SHA-256 指纹展示给用户，确认后一次性放行或持久信任",
-            "新增 TerminalSshFsTool：JSON-Schema 化 13 个 action + 结构化错误码（与 TerminalFsTool 同款 subaction 设计）",
-            "DI 接线：TerminalModule 提供 KnownHostsStore + RemoteSshFilesystem；ToolModule 经独立 helper 注册（SRP 预算规避）"
-          ]
-        }
-      ],
-      "markdown": "- SSH/SFTP 远程文件系统（Operit §4.7 对标缺项补齐）：新增 RemoteSshFilesystem（SSHJ 0.38.0 纯 JVM 客户端），13 个操作覆盖 ping/read/write/append/list/stat/exists/mkdir/remove/move/copy/disconnect/fingerprint\n- 二进制安全：读写全走 SFTP RemoteFile 字节通道（无 shell、无 base64 往返）；按 SshTarget 缓存 SSHClient，同一目标复用一条 TCP/SSH 连接\n- 主机密钥安全默认：未知 host 拒绝（防 MITM），先 fingerprint 拿 SHA-256 指纹展示给用户，确认后一次性放行或持久信任\n- 新增 TerminalSshFsTool：JSON-Schema 化 13 个 action + 结构化错误码（与 TerminalFsTool 同款 subaction 设计）\n- DI 接线：TerminalModule 提供 KnownHostsStore + RemoteSshFilesystem；ToolModule 经独立 helper 注册（SRP 预算规避）",
-      "releaseUrl": "https://github.com/Ultra-Guru/Android-Guru-Agent-Release/releases/tag/v1.5.80"
     }
   ]
 }
